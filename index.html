@@ -1,288 +1,504 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f7f3ed" />
-  <meta name="description" content="《Linnet 先生的私人備忘錄》——一場可以在瀏覽器裡完成的日常檔案解謎小遊戲。" />
-  <title>Linnet 先生的私人備忘錄 | Linnet Notes</title>
-  <style>
-    :root{--paper:#f7f3ed;--card:#fffdfa;--cream:#efe8df;--ink:#292b2d;--muted:#7e7973;--line:#ded6ca;--red:#8d4249;--red-light:#f7e9e7;--green:#486858;--shadow:0 16px 36px rgba(49,36,27,.07);font-synthesis:none}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);line-height:1.7}
-    button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ac8580;outline-offset:2px}button:disabled{opacity:.45;cursor:not-allowed}
-    .serif{font-family:Georgia,"Noto Serif TC","Songti TC",serif}.eyebrow{font-size:.68rem;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);font-weight:700}.tiny{font-size:.75rem}.muted{color:var(--muted)}.divider{height:1px;background:var(--line)}
-    .topbar{display:flex;justify-content:space-between;align-items:center;height:72px;padding:0 25px;border-bottom:1px solid var(--line);background:#fffcf8;gap:12px}
-    .brand{display:flex;align-items:center;gap:12px;min-width:0}.monogram{width:39px;height:39px;display:grid;place-items:center;border:1.5px solid var(--red);color:var(--red);border-radius:10px;font:700 1.24rem Georgia,serif}.brand-text strong{display:block;font:700 1.25rem Georgia,"Noto Serif TC",serif;white-space:nowrap}.brand-text small{display:block;color:var(--muted);font-size:.64rem;letter-spacing:.11em;white-space:nowrap}
-    .top-right{display:flex;align-items:center;gap:12px}.status-pill{border:1px solid #c5d4c8;color:var(--green);background:#eef5ed;border-radius:100px;padding:5px 12px;font-size:.73rem}.plain-btn{border:1px solid var(--line);background:transparent;border-radius:8px;color:var(--ink);padding:7px 11px;font-size:.8rem}.plain-btn:hover,.folder:hover{background:#f5ede5}
-    .workspace{display:grid;grid-template-columns:240px 315px minmax(0,1fr);min-height:calc(100vh - 72px);height:calc(100dvh - 72px)}
-    .sidebar,.library,.reader{min-width:0;overflow:auto}.sidebar{padding:25px 17px;border-right:1px solid var(--line);background:#f4eee7}.library{padding:24px 19px;border-right:1px solid var(--line)}.reader{padding:44px clamp(24px,5vw,78px);background:var(--card)}
-    .section-heading{font-weight:700;font-size:.77rem;color:var(--muted);letter-spacing:.1em;margin:10px 10px 9px}.folder{width:100%;display:flex;justify-content:space-between;align-items:center;border:0;background:transparent;border-radius:9px;padding:10px 11px;text-align:left;color:var(--ink);font-size:.89rem}.folder.active{background:#e9dad4;color:#71383c;font-weight:700}.folder .count{font-size:.72rem;opacity:.7}
-    .mini-card{border:1px solid var(--line);padding:15px;border-radius:12px;background:rgba(255,255,255,.55);margin-top:22px}.mini-card h3{font-size:.9rem;margin:0 0 10px}.mini-card p{font-size:.79rem;line-height:1.75;margin:8px 0}.mini-card label{font-size:.77rem;display:block;margin:10px 0 5px;color:#625b55}.field{width:100%;border:1px solid #cfc6bb;padding:10px 11px;border-radius:8px;background:#fffdf9;font-size:.87rem;color:#302b28}.field::placeholder{color:#aaa49d}
-    .primary{background:var(--red);color:white;border:1px solid var(--red);border-radius:8px;padding:10px 16px;font-weight:650;font-size:.85rem}.primary:hover{background:#79353e}.secondary{background:#fffdf9;border:1px solid #c4b5a9;color:#654a43;border-radius:8px;padding:9px 13px;font-weight:600;font-size:.84rem}.secondary:hover{background:#f5ece5}.full{width:100%;margin-top:9px}.help{background:transparent;border:0;padding:0;color:var(--red);text-decoration:underline;text-underline-offset:3px;font-size:.78rem;margin-top:10px}
-    .radio-line{display:block;margin:8px 0;color:#443e39;font-size:.79rem}.radio-line input{accent-color:var(--red);margin-right:5px;vertical-align:middle}.progress-track{height:5px;background:#dfd4ca;border-radius:9px;overflow:hidden;margin:10px 0 8px}.progress-fill{height:100%;background:var(--red);transition:width .35s}
-    .library h2{font:700 1.5rem Georgia,"Noto Serif TC",serif;margin:4px 0 7px}.library-intro{font-size:.77rem;color:var(--muted);margin:0 0 18px}.search{padding:11px 12px;border:1px solid var(--line);border-radius:9px;width:100%;background:#fffdfb;font-size:.85rem}.list{margin-top:15px;display:flex;flex-direction:column;gap:8px}.note-card{padding:14px 14px;text-align:left;border:1px solid #e3dbd1;background:#fffcf8;border-radius:11px;color:var(--ink);width:100%;box-shadow:0 2px 6px rgba(0,0,0,.018);transition:transform .15s,border-color .15s}.note-card:hover{transform:translateY(-1px);border-color:#b8a69a}.note-card.active{border-color:var(--red);background:#fff7f3}.note-card strong{font-size:.89rem;line-height:1.45;display:block;margin-bottom:7px}.note-card small{font-size:.7rem;color:var(--muted);display:block}.note-card .card-top{display:flex;gap:5px;align-items:center;margin-bottom:4px}.small-tag{font-size:.62rem;line-height:1.4;background:#ede5db;border-radius:4px;padding:2px 5px;color:#6c5d51}.small-tag.recovered{background:#dceae0;color:#41644c}.empty{border:1px dashed var(--line);border-radius:10px;padding:24px;text-align:center;color:var(--muted);font-size:.85rem}
-    .reader-inner{max-width:720px;margin:auto}.reader-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:32px}.paper-stamp{font-size:.75rem;color:var(--red);border:1px solid #d5b3af;padding:5px 9px;border-radius:4px;letter-spacing:.09em}.reader h1{font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(1.65rem,2.6vw,2.4rem);line-height:1.4;letter-spacing:.025em;margin:13px 0 16px}.reader .subtitle{font:italic 1.06rem Georgia,serif;color:#86776a}.note-meta{display:flex;flex-wrap:wrap;gap:10px 22px;color:var(--muted);font-size:.77rem;margin-bottom:24px}.paper-body{font-size:.96rem;line-height:2.04;letter-spacing:.02em}.paper-body p{margin:0 0 17px}.paper-body blockquote{border-left:3px solid #d0b9ae;margin:16px 0;padding:9px 18px;background:#f9f4ef;color:#695a52}.reader .endline{width:80px;height:1px;background:#d9c8bc;margin:34px 0}.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.links button{font-size:.77rem}.notice{background:#f2ece3;border-left:3px solid #9d7b69;padding:15px 17px;border-radius:4px;margin:22px 0;font-size:.86rem}.notice.good{border-color:#65896d;background:#eef5ef}.restore-panel{border:1px solid #d8c9bb;background:#fff8f3;padding:19px;border-radius:12px;margin-top:28px}.restore-panel h3{margin:0 0 9px;font-size:1rem}.restore-panel p{margin:0 0 12px;font-size:.83rem}.ending{border:1px solid #dccbbc;border-radius:14px;background:#fffaf5;padding:23px 23px;margin-top:25px}.ending h3{font-family:Georgia,"Noto Serif TC",serif;font-size:1.2rem;margin:0 0 10px}.ending p{font-size:.91rem;line-height:1.85}.dialog{border-left:2px solid #cbb6a7;padding-left:17px;margin:17px 0}.dialog p{margin:4px 0}.mobile-back{display:none}
-    .welcome{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 70% 20%,#efe5d7 0%,#e7dfd6 44%,#dbd1c5 100%)}.welcome.hidden{display:none}.welcome-card{background:#fffcf7;max-width:640px;width:100%;padding:clamp(28px,6vw,62px);border:1px solid #d2c3b3;box-shadow:0 26px 80px rgba(56,37,26,.15);position:relative}.welcome-card:before{content:"";position:absolute;inset:11px;border:1px solid #eaded0;pointer-events:none}.welcome h1{font:700 clamp(2rem,5vw,3.3rem)/1.35 Georgia,"Noto Serif TC",serif;margin:15px 0 14px;letter-spacing:.04em}.welcome p{color:#635c54;font-size:.93rem}.welcome .subtitle{font:italic 1rem Georgia,serif;color:var(--red)}.welcome-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.welcome-card .top-mark{color:var(--red);font:700 1.5rem Georgia,serif;letter-spacing:.12em}
-    .toast{position:fixed;right:22px;bottom:22px;background:#2f3433;color:#fff;padding:12px 18px;border-radius:10px;font-size:.84rem;box-shadow:var(--shadow);z-index:25;max-width:min(90vw,420px);opacity:0;transform:translateY(8px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translateY(0)}.footer-note{font-size:.7rem;line-height:1.7;color:#978b80;margin:20px 7px}.reader-placeholder{text-align:center;margin:22vh auto 0;color:#766d65;max-width:400px}.reader-placeholder .symbol{font:italic 3rem Georgia,serif;color:#cdb8ad}.reader-placeholder h2{font-family:Georgia,"Noto Serif TC",serif;color:#564d47}.chip-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px}.chip{font-size:.67rem;border:1px solid var(--line);padding:4px 9px;border-radius:100px;color:var(--muted)}
-    @media(max-width:1150px){.workspace{grid-template-columns:205px 265px minmax(0,1fr)}.sidebar{padding:20px 12px}.library{padding:20px 13px}.reader{padding:30px 26px}.reader h1{font-size:1.65rem}}
-    @media(max-width:760px){.topbar{height:62px;padding:0 15px}.monogram{height:34px;width:34px}.brand-text strong{font-size:1.03rem}.brand-text small{font-size:.52rem}.status-pill{display:none}.workspace{display:block;height:auto;min-height:calc(100dvh - 62px)}.sidebar,.library,.reader{overflow:visible;border:0}.sidebar{padding:16px 15px}.sidebar .folders{display:flex;gap:7px;overflow-x:auto;padding-bottom:5px}.folder{flex:0 0 auto;width:auto;padding:8px 10px;border:1px solid #e4d5cc}.section-heading{margin:6px 3px}.sidebar .mini-card{margin-top:12px}.library{padding:16px 15px 35px}.reader{display:none;padding:18px 22px 45px;min-height:calc(100dvh - 62px)}.reader-top{margin-bottom:21px}.mobile-back{display:inline-flex}.workspace.mobile-reading .sidebar,.workspace.mobile-reading .library{display:none}.workspace.mobile-reading .reader{display:block}.top-right .plain-btn{padding:6px 9px}.reader-placeholder{display:none}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f1e9">
+<meta name="description" content="翻開紅雀的私人備忘錄，從零散的日常記事裡，找出萊歐特留給他的話。單人日常解謎小品。">
+<title>Linnet 先生的私人備忘錄 · Linnet Notes</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23843442'/%3E%3Ctext x='9' y='31' font-size='30' font-family='serif' fill='white'%3EL.%3C/text%3E%3C/svg%3E">
+<style>
+:root{--ink:#302926;--soft:#746a62;--red:#913743;--pink:#f2e2df;--line:#e7dfd5;--paper:#fffdf8;--sage:#366551;--serif:Georgia,"Songti TC","Noto Serif TC","Noto Serif CJK TC","PMingLiU",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);font:15px/1.65 var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}button,input,select{font:inherit;color:inherit}button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:left;padding:0;border:0;background:none;transition:background .15s,color .15s}button:hover{color:var(--red)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #b1656f;outline-offset:2px}button:disabled{opacity:.4;cursor:default}
+svg.i{width:19px;height:19px;flex:none;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linejoin:round;stroke-linecap:round;vertical-align:-4px}
+small,.meta,.muted{font-size:12px;color:var(--soft)}
+#app{height:100vh;height:100dvh;display:grid;grid-template-columns:clamp(215px,18.2vw,268px) clamp(285px,24vw,372px) minmax(0,1fr)}
+aside,#shelf,main{min-width:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#cfc5bd transparent}
+aside{background:#f4efe7;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:29px clamp(13px,1.45vw,25px) 20px}
+#brand{display:flex;gap:10px;align-items:center;justify-content:flex-start;width:100%;margin:0 0 35px;padding-left:5px}
+#brand b{font: bold 23px/1.2 var(--serif);letter-spacing:-.8px;display:block}
+#brand small{font-size:11px;display:block;margin-top:2px;letter-spacing:1px}
+.mark{border-radius:50%;width:39px;height:39px;display:grid;place-items:center;background:#8b3440;color:white;font:italic 26px Georgia,serif;box-shadow:inset 0 0 0 3px #8b3440,inset 0 0 0 4px #bd8587}
+.kicker{font-size:10.5px;font-weight:650;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+aside .kicker{margin:0 10px 11px}nav{display:grid;gap:4px}
+.folder{display:flex;justify-content:flex-start;padding:10px 12px;gap:12px;border-radius:9px;font-size:14px}
+.folder .count{margin-left:auto;display:flex;align-items:center;font-size:12px;color:var(--soft)}
+.count .i{width:15px}.folder:hover,.quiet:hover{background:#eae2da}
+.folder[aria-current=true]{background:#eadad5;font-weight:600;color:#80313d}
+.folder[aria-current=true] .count{color:inherit}
+.folder:last-child{color:#88313d}.folder .i{stroke-width:1.55}
+#mini{margin:22px 7px 24px;border-top:1px solid #ddd3c8;padding-top:16px}
+#mini header{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;font:600 15px var(--serif)}
+#mini header button{min-height:28px;min-width:26px}
+#mini .month{display:grid;grid-template-columns:repeat(7,1fr);align-items:center;text-align:center;row-gap:1px;color:#625950;font-size:12px}
+.month span{font-size:11px;color:var(--soft);padding-bottom:3px}.month button,.month em{height:25px;font:inherit;display:grid;place-items:center;position:relative}
+.month button{color:var(--red);font-weight:700}.month button:after{position:absolute;bottom:0;content:'';width:3px;height:3px;background:var(--red);border-radius:50%}
+.month button:hover{background:#ecd5d2;border-radius:6px}.month button.here{color:white;background:var(--red);border-radius:7px}.month button.here:after{display:none}
+.foot{margin-top:auto;padding-top:10px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.quiet{padding:9px 10px;border-radius:8px;justify-content:flex-start}.quiet .i{width:17px}
+.foot small{padding-left:12px;font-size:11px}
+#shelf{background:#faf8f3;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.tools{flex:none;padding:29px 23px 0}
+.flex{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h2{font:700 24px/1.4 var(--serif);letter-spacing:.03em}.round{min-width:36px;height:36px;color:#71655b;border-radius:8px}.round:hover,.round.on{color:var(--red);background:var(--pink)}
+#searchbox{display:flex;align-items:center;background:#fffefa;border:1px solid #dfd8ce;border-radius:9px;padding:9px 12px;gap:8px;margin:19px 0 12px;color:var(--soft)}
+#searchbox .i{width:17px}#q{width:100%;background:transparent;outline:none;min-width:0;border:0;font-size:13px;line-height:1.6;color:var(--ink);padding:0}#searchbox:focus-within{border-color:#b67c81}
+#sort{min-width:0;border:0;background:transparent;color:#665c53;cursor:pointer;padding:5px 0;font-size:12px}
+#list{overflow:auto;min-height:0;padding:5px 11px 24px;scrollbar-width:thin;scrollbar-color:#d6ccc1 transparent}
+.entry{width:100%;display:block;padding:15px 14px 14px;position:relative;line-height:1.55;border-radius:9px}
+.entry+.entry:before{content:'';position:absolute;top:0;left:13px;right:13px;border-top:1px solid var(--line)}
+.entry.active:before,.entry.active+.entry:before{display:none}
+.entry:hover{background:#f2ede5}
+.entry.active{background:#f2e3df;box-shadow:inset 3px 0 #9d4950}
+.entry strong,.entry .extract{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.entry strong{font-size:15px;letter-spacing:.015em}.entry.active strong{color:#802c38}
+.extract{color:#786d63;font-size:13px;margin:4px 0 10px}.entry .meta{font-size:11.5px;gap:5px}.meta .i{width:14px;height:14px;vertical-align:-2px}.wine{color:var(--red)}.push{margin-left:auto}.new{color:var(--red);font-size:11px;font-weight:bold}
+.empty{font-size:14px;text-align:center;color:var(--soft);padding:35px 10px}
+main{position:relative;background:#fffdf9}
+#bar{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,3vw,47px);border-bottom:1px solid var(--line);font-size:13px;color:var(--soft);background:#fffdf9f7;position:sticky;top:0;z-index:3}
+#bar>span{display:flex;gap:10px;align-items:center}#bar .i{width:17px}
+#article{max-width:844px;padding:clamp(30px,4vw,64px) clamp(28px,5vw,80px) 80px;margin:auto;overflow-wrap:anywhere}
+.heading{position:relative;margin-bottom:28px;padding-bottom:23px;border-bottom:1px solid var(--line)}
+.heading .kicker{color:var(--red);display:flex;align-items:center;gap:10px;margin-bottom:12px;letter-spacing:.2em}
+h1{font:700 clamp(25px,2.1vw,35px)/1.42 var(--serif);letter-spacing:.035em;margin-bottom:13px;text-wrap:balance}
+.author{display:flex;flex-wrap:wrap;gap:5px 12px;align-items:center;color:var(--soft);font-size:13px}
+
+
+
+.prose,.after,.reply,.final{font-size:16px;line-height:2;letter-spacing:.02em}.diary .prose{font:17px/2.1 var(--serif)}
+.prose p,.after p,.final p{margin-bottom:17px}
+.track{font-size:12px;color:var(--soft);display:flex;gap:13px;align-items:center;margin:0 0 8px}
+.track b{font-weight:600;color:var(--red);letter-spacing:.08em}.track i{background:#ede4dd;height:4px;flex:1;border-radius:3px}.track i:before{display:block;height:100%;border-radius:3px;background:#a2535a;width:var(--prog);content:''}
+.item{display:flex;align-items:center;justify-content:flex-start;width:100%;padding:13px 0;font-size:16px;gap:13px;border-bottom:1px solid #eee8e0}
+.square{border:1.4px solid #b5a69a;border-radius:5px;width:20px;height:20px;display:grid;place-items:center;flex:none}
+.square .i{width:15px;stroke-width:2.4}.item[aria-checked=true] .square{background:#9a535a;border-color:transparent;color:white}.item[aria-checked=true] .itext{text-decoration:line-through;color:#887d73}
+.after{background:#f8f2e8;margin-top:26px;border-radius:3px 11px 11px 3px;padding:17px 20px;border-left:3px solid #cfac81;font-size:15px;color:#59483a}
+.after .kicker{color:#855f36;display:flex;align-items:center;gap:7px;margin:0 0 6px;font-size:12px}.after .i{width:16px}.after p:last-child{margin:0}
+.related,.thread,.box,.final{margin-top:30px}.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tag,.line{font-size:13px;border:1px solid #dfd4ca;border-radius:8px;padding:8px 12px;color:#594d46;background:#fffdf8}
+.tag .i{width:15px;color:#9b5b5e}.tag:hover,.line:hover{background:#fbf1ec;border-color:#bd9690}
+.thread{border-block:1px solid var(--line);padding:19px 0 5px}
+.thread summary{cursor:pointer;font-weight:600;font-size:14px;color:#75434a;margin-bottom:14px}
+.reply{font-size:15px;margin:13px 0 18px;padding:0 14px;border-left:2px solid #b8cabe}
+.reply .flex{justify-content:flex-start;flex-wrap:wrap;font-size:13px;color:var(--sage)}.reply.mine{border-color:#e2bdbb;margin-left:21px}.reply.mine b{color:var(--red)}
+.box{background:#f7f0e8;padding:21px 23px;border-radius:12px;font-size:14px}
+h3{font:700 20px/1.55 var(--serif);margin:5px 0 10px}
+.primary{border-radius:8px;color:white;background:#8f3542;padding:10px 17px;font-size:14px;justify-content:center}
+.primary:hover{background:#762431;color:white}.textbtn{color:var(--red);text-decoration:underline;text-underline-offset:4px;font-size:13px;padding:6px 0}
+#booking label{display:grid;grid-template-columns:53px minmax(0,1fr);align-items:center;margin:12px 0}
+#booking select,#pin{background:#fffefa;border:1px solid #cfbfb2;border-radius:7px;min-width:0;padding:9px 10px}
+.final{padding:26px;border-block:1px solid #ceafa6;background:#fbf5f1;text-align:center}.final .kicker{color:var(--red)}
+dialog{background:var(--paper);color:var(--ink);width:min(440px,93vw);max-height:88vh;max-height:88dvh;border:1px solid #e0d6cd;box-shadow:0 24px 85px #23191232;padding:30px;border-radius:18px}
+dialog::backdrop{background:#32242354;backdrop-filter:blur(3px)}
+dialog p{line-height:1.85;margin:14px 0;font-size:14px}dialog .close{position:absolute;right:14px;top:14px}
+dialog details{font-size:14px;margin:10px 0}dialog summary{cursor:pointer;color:var(--red)}
+#lock{text-align:center;padding-top:8px}#lock .big{width:34px;height:34px;color:var(--red);margin:4px 0 10px}
+#pinClue strong{font:italic 21px/1.8 var(--serif);color:var(--red)}#lock label{font-size:13px;display:block;margin:23px auto 9px}
+#pin{display:block;text-align:center;font:26px/1.6 Georgia,serif;letter-spacing:.55em;padding:6px 0 6px .55em;width:100%}
+#lock .primary{width:100%;margin:10px 0}.error{color:#932439;font-size:13px;margin-top:7px}
+#toast{max-width:92vw;position:fixed;bottom:25px;left:50%;transform:translateX(-50%);padding:12px 20px;color:#fff;background:#403532;border-radius:11px;box-shadow:0 6px 18px #0001;pointer-events:none;font-size:14px;z-index:7;width:max-content}
+.mobile{display:none}#article:focus{outline:none}#back{display:none}
+@media(min-width:851px) and (max-width:1100px){
+#app{grid-template-columns:196px 254px minmax(0,1fr)}#brand b{font-size:20px}#brand small{font-size:10px}.mark{width:32px;height:32px;font-size:21px}.tools{padding-inline:16px}#article{padding:30px 26px 65px}}
+@media(max-width:850px){
+#app{display:flex;flex-direction:column}aside,#shelf,main{overflow:visible;flex-shrink:0}aside{padding:14px 16px 12px;border:0;border-bottom:1px solid var(--line)}
+#brand{margin:0 0 12px;padding:0;width:auto}#brand b{font-size:20px}#brand small{display:none}.mark{width:32px;height:32px;font-size:20px}
+aside .kicker,#mini,.foot,main{display:none}.mobile{display:inline-flex}
+nav{grid-template-columns:repeat(4,1fr);gap:5px}.folder{font-size:13px;gap:5px;padding:9px 0;justify-content:center}.folder .count{display:none}.folder .i{width:16px;height:16px}.folder:last-child{grid-column:span 2;border:1px solid #d9b6ae;padding:7px}
+#shelf{flex:1;min-height:0;border-right:none;overflow:auto}.tools{padding:15px 20px 0}.tools h2{font-size:21px}#searchbox{margin:10px 0 6px;padding:7px 10px}#q,#booking select{font-size:16px}#q::placeholder{font-size:14px}
+#list{padding-inline:10px}.reading #shelf,.reading aside{display:none}.reading main{display:block;overflow:auto;flex:1}
+#bar{height:55px;padding-inline:15px}#bar .where{display:none}#back{display:inline-flex}
+#article{padding:29px clamp(20px,6vw,46px) 65px}.heading{margin-bottom:20px;padding-bottom:19px}
+
+.item{font-size:15px}.after,.box,.final{padding:16px}.diary .prose{font-size:16px}
+#toast{bottom:12px;font-size:13px}#booking label{grid-template-columns:45px minmax(0,1fr)}.reply{padding-right:0}.links{gap:7px}
+}
+@media(max-width:383px){.folder{font-size:12px;gap:3px}.folder .i{width:14px}.author{font-size:12px}nav{gap:2px}aside{padding:10px}.item{gap:9px;font-size:14px}}
+@media(max-height:570px) and (max-width:850px){#app:not(.reading){height:auto}#shelf,#list{overflow:visible}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
-<header class="topbar">
-  <div class="brand"><span class="monogram" aria-hidden="true">L.</span><div class="brand-text"><strong>Linnet Notes</strong><small>PRIVATE ARCHIVE · BACKUP COPY</small></div></div>
-  <div class="top-right"><span class="status-pill" id="topStatus">● 備份可讀取</span><button class="plain-btn" type="button" id="helpTop">遊戲說明</button></div>
-</header>
-<div id="workspace" class="workspace">
-  <aside class="sidebar" aria-label="檔案分類與索引修復">
-    <div class="section-heading">LIBRARY / 分類</div>
-    <nav class="folders" id="folders"></nav>
-    <div class="mini-card" id="repairCard"></div>
-    <div class="mini-card" id="missionCard"></div>
-    <div class="footer-note">本作品為虛構角色日常解謎遊戲。進度只儲存在你目前使用的瀏覽器裡。</div>
-  </aside>
-  <section class="library" aria-label="筆記列表">
-    <div class="eyebrow">ARCHIVE INDEX</div>
-    <h2 class="serif" id="listTitle">All Notes</h2>
-    <p class="library-intro" id="listSubtitle">22 筆備份紀錄 · 20 筆可索引</p>
-    <input type="search" class="search" id="search" placeholder="搜尋標題、內容、作者……" aria-label="搜尋筆記" autocomplete="off" />
-    <div class="list" id="noteList"></div>
-  </section>
-  <article class="reader" aria-live="polite" aria-label="筆記內容">
-    <div class="reader-inner" id="noteReader"></div>
-  </article>
+<div id="app">
+<aside>
+<div class="flex">
+<button id="brand" data-open="today" aria-label="Linnet Notes，回到今天"><span class="mark">L.</span><span><b>Linnet Notes</b><small>Cardinals Linnet</small></span></button>
+<div class="mobile"><button class="round" data-act="tip" aria-label="提示" title="提示"></button><button class="round" data-act="help" aria-label="遊戲說明" title="遊戲說明"></button></div>
 </div>
-<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-label="遊戲開始畫面">
-  <div class="welcome-card">
-    <div class="top-mark">L / N</div>
-    <div class="eyebrow" style="margin-top:14px">PRIVATE ARCHIVE / RESTORATION 01</div>
-    <h1>《Linnet 先生的<br>私人備忘錄》</h1>
-    <p class="subtitle">The Private Notes of Mr. Linnet</p>
-    <p>這是一份已取得存取許可的家庭筆記備份。部分檔案因為舊版索引損壞而無法正確顯示。請透過閱讀、搜尋和比對，協助完成整理。</p>
-    <p>沒有時間限制，沒有突然跳出的恐怖畫面，也不需要任何站外資訊。你只需要稍微好奇一點。</p>
-    <div class="welcome-actions"><button class="primary" id="startBtn">開始整理備份 →</button><button class="secondary" id="restartIntroBtn" type="button">重新開始</button></div>
-    <p class="tiny muted" style="margin:19px 0 0">單人 · 繁體中文 · 手機及電腦適用 · 無須登入</p>
-  </div>
+<div class="kicker">資料夾</div>
+<nav id="folders" aria-label="筆記分類"></nav>
+<section id="mini" aria-label="月份與重要記事"></section>
+<div class="foot">
+<button class="quiet" data-act="tip">需要一點提示</button>
+<button class="quiet" data-act="help">遊戲說明與設定</button>
+<small id="saveInfo">進度已儲存於此裝置</small>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</aside>
+<section id="shelf" aria-label="筆記列表">
+<div class="tools">
+<div class="flex"><h2 id="folderName"></h2><button class="round" id="favorites" data-act="starred" title="只看收藏" aria-label="只看收藏"></button></div>
+<label id="searchbox"><input type="search" id="q" placeholder="搜尋筆記與備註" autocomplete="off" aria-label="全域搜尋筆記與備註"></label>
+<div class="flex"><small id="amount" aria-live="polite"></small><select id="sort" aria-label="排序"><option value="new">最新在前</option><option value="old">最早在前</option><option value="reply">最近備註</option></select></div>
+</div>
+<div id="list"></div>
+</section>
+<main aria-label="筆記內容">
+<div id="bar"></div>
+<article id="article" tabindex="-1"></article>
+</main>
+</div>
+<dialog id="modal"></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>請啟用 JavaScript 來閱讀 Linnet 先生的備忘錄。</noscript>
 <script>
 'use strict';
-const NOTES = [
-  {id:'sys-001',folder:'system',title:'備份完整性檢查',author:'Linnet Notes',date:'備份建立時',tag:'SYSTEM',body:[
-    '資料庫讀取完成。這份離線備份共有 22 筆紀錄，其中 20 筆已建立索引。剩餘 2 筆保有原始內容，但失去了分類或作者關聯。',
-    '部分觀察紀錄使用代稱「R」。舊版索引已遺失代稱對應；恢復之前不會顯示原姓名。',
-    '建議先從日常紀錄、食譜與觀察紀錄進行交叉比對。當識別對象確認後，再修復缺失的作者關聯。',
-    '備註：這是家庭筆記備份。請不要用政府檔案處理的方式替它新增八種核准流程。—— 不明作者後加的註記'
-  ],related:['house-002','food-002','obs-014']},
-  {id:'house-001',folder:'house',title:'本週採買',author:'Cardinals Linnet',date:'12 / 19',tag:'HOUSEHOLD',body:[
-    '牛奶兩瓶、雞蛋、奶油、麵粉、茶葉、黑巧克力。',
-    '補充：Rio 說家裡還有糖果。這句話通常不代表廚房裡有。',
-    '另外買一些他能隨手吃的點心。上次看文獻看得忘記午餐的事情不宜再發生。'
-  ],related:['food-001','obs-036']},
-  {id:'house-002',folder:'house',title:'週六的行程',author:'Cardinals Linnet',date:'12 / 18',tag:'CALENDAR',body:[
-    '10:00　去取訂好的書。',
-    '14:00　Riot 的教會資料交接。',
-    '18:30　一起吃晚餐。已預留時間。',
-    '備註：如果 Rio 結束工作後還在思考問題，記得帶一條圍巾，提醒他先吃東西再說。'
-  ],related:['obs-031','house-001']},
-  {id:'house-003',folder:'house',title:'新髮帶與洗髮精',author:'Cardinals Linnet',date:'12 / 12',tag:'HOUSEHOLD',body:[
-    '上次的黑色髮帶鬆了。需要不會拉扯細髮的新款式。',
-    '洗髮精沿用之前的味道。Rio 說他喜歡，而我很樂意讓他喜歡。',
-    '備忘：正式場合的低編髮練得差不多了。還可以做得更好。'
-  ],related:['obs-018']},
-  {id:'house-004',folder:'house',title:'備份系統更新提醒',author:'Cardinals Linnet',date:'11 / 29',tag:'MAINTENANCE',body:[
-    '備份程式最近把兩位作者的簽名寫成了不同格式：C. Linnet / Cardinals Linnet，以及 R. Linnet / Riot Linnet。',
-    '若之後發生共同編輯檔案遺失，應優先以作者簽章和共編關聯修復，而不是只看文件名稱或日期。',
-    '附記：Riot 建議我把這行留在最容易找到的地方。我同意。'
-  ],related:['sys-001']},
-  {id:'food-001',folder:'food',title:'焦糖布丁，第三次配方',author:'Cardinals Linnet',date:'12 / 17',tag:'RECIPE',body:[
-    '蛋奶比例不變，焦糖再稍微苦一點。R 會把最後一口吃得很慢。',
-    '今天成功。他說很好吃，然後腳尖往內勾了一下。',
-    '下次可以減少一點甜度，但不急。今天那個反應非常好看。',
-    '交叉參照：OBS-014。'
-  ],related:['obs-014']},
-  {id:'food-002',folder:'food',title:'吐司烘烤程度',author:'Cardinals Linnet',date:'12 / 16',tag:'RECIPE',body:[
-    'Riot 喜歡外層比較脆、內側仍然柔軟的口感。',
-    '今天他把我盤子裡的那片拿走了，理由是「你的比較脆」。我重新烤了一片。',
-    '下次應該直接做兩片一樣脆的。或者繼續讓他拿我的。'
-  ],related:['obs-047']},
-  {id:'food-003',folder:'food',title:'深夜熱湯',author:'Cardinals Linnet',date:'12 / 05',tag:'RECIPE',body:[
-    '先熬高湯，冰箱保留一份可直接加熱的。',
-    'Rio 在書房待太久之後，不一定會知道自己餓了。比起問他要不要吃，直接端過去比較有效。',
-    '如果他說「我不餓」，先放在桌上。他通常會吃完。'
-  ],related:['obs-031']},
-  {id:'food-004',folder:'food',title:'檸檬塔測試',author:'Cardinals Linnet',date:'11 / 21',tag:'RECIPE',body:[
-    '第一次：太酸。',
-    '第二次：酸度合適，塔皮偏厚。',
-    '第三次：R 很喜歡。判斷依據：吃了第二塊、腳尖有動、問我明天還有沒有。',
-    '這個實驗的結果令人十分滿意。'
-  ],related:['obs-014','obs-036']},
-  {id:'obs-014',folder:'obs',title:'關於 {subject} 的飲食反應',author:'Cardinals Linnet',date:'11 / 18',tag:'OBSERVATION',body:[
-    '觀察對象在品嚐喜歡的甜食時，腳尖會有很輕的內勾動作。這個反應似乎不需要意識參與。',
-    '目前可以作為食譜評估的輔助指標。當然，我還是會直接問他。',
-    '補充：他後來發現我在看他的腳。很難解釋我為什麼會笑。真的太可愛了。'
-  ],related:['food-001','food-004']},
-  {id:'obs-018',folder:'obs',title:'關於 {subject} 的頭髮',author:'Cardinals Linnet',date:'11 / 14',tag:'OBSERVATION',body:[
-    '髮絲細軟，從中段開始梳理比較不容易拉扯。不要將前額鬆下的幾縷頭髮全部固定住；那樣他會不太舒服，也不像他。',
-    '他坐著讓我梳頭的時候通常會安安靜靜看書。',
-    '今天梳完，他把頭靠在我手上待了一會兒。這一項沒有需要改進的地方。'
-  ],related:['house-003']},
-  {id:'obs-022',folder:'obs',title:'關於 {subject} 的沙發座位',author:'Cardinals Linnet',date:'11 / 10',tag:'OBSERVATION',body:[
-    '家裡的沙發足以容納兩個成年人。',
-    '然而 R 最常坐的位置是我腿上。最初我曾確認是否需要替他留出更多空間，他說這個位置比較舒服。',
-    '現在我通常會事先把手邊的資料移開。這是非常好的生活習慣。'
-  ],related:['obs-053']},
-  {id:'obs-027',folder:'obs',title:'關於 {subject} 的衣物選擇',author:'Cardinals Linnet',date:'10 / 31',tag:'OBSERVATION',body:[
-    '我的襯衫似乎已經被他納入可自由取用的家居衣物。袖子對他來說太長，但他覺得這樣很舒服。',
-    '詢問是否需要買幾件合尺寸的家居服。他說「已經有了」。',
-    '……嚴格來說，確實有。只是原本是我的。'
-  ],related:['house-003']},
-  {id:'obs-031',folder:'obs',title:'關於 {subject} 的工作後狀態',author:'Cardinals Linnet',date:'10 / 20',tag:'OBSERVATION',body:[
-    '長時間研究後容易忽略飢餓與疲勞，但不代表他不需要休息。',
-    '較好的處理順序：先確認有沒有受傷，接著讓他吃飯、喝水，最後再談發生了什麼。',
-    '有時候他會突然說「可以抱一下嗎」。我希望他永遠都願意這樣問。'
-  ],related:['food-003']},
-  {id:'obs-036',folder:'obs',title:'關於 {subject} 的糖果儲藏',author:'Cardinals Linnet',date:'10 / 11',tag:'OBSERVATION',body:[
-    '書房抽屜、閱讀椅旁、床頭櫃、冬季大衣口袋、拉丁文辭典後面。',
-    '他可能不知道我已經發現這些位置。若糖果快吃完，記得補充，但不要打亂原本的擺放方式。',
-    '備註：他在廚房小櫃子裡貼了「我的。不要吃。」。我沒有吃，只補了兩顆。'
-  ],related:['house-001']},
-  {id:'obs-041',folder:'obs',title:'結婚登記日',author:'Cardinals Linnet',date:'09 / 28',tag:'PINNED',body:[
-    '今天我們正式登記結婚了。',
-    '原本我打算在這裡寫一些很有條理的內容，但現在看起來並不需要。',
-    '我的妻子是 Riot Linnet。',
-    '我知道婚姻的意義不只是姓名出現在同一份文件上。但看見那個名字，我還是非常高興。'
-  ],related:['house-004']},
-  {id:'obs-047',folder:'obs',title:'關於 {subject} 是否知道自己很可愛',author:'Cardinals Linnet',date:'09 / 19',tag:'OBSERVATION',body:[
-    '研究問題：他是否知道自己很可愛？',
-    '初步判斷：知道有人覺得他可愛，但似乎低估了程度。',
-    '今天他問我為什麼看著他。我說因為他很好看。他接受了答案，然後拿走我的吐司。',
-    '需要更多觀察。不是為了取得結論。主要是我想繼續看他。'
-  ],related:['food-002']},
-  {id:'obs-053',folder:'obs',title:'關於 {subject} 的睡前習慣',author:'Cardinals Linnet',date:'08 / 29',tag:'OBSERVATION',body:[
-    '睡前通常需要一點時間從書本或工作裡抽離。把燈光調暗會有幫助。',
-    '如果我先躺下，他會很自然地往我這裡靠。',
-    '昨天他半睡半醒地說我很暖。這足以使整個星期都變得很好。'
-  ],related:['obs-022']},
-  {id:'obs-056',folder:'obs',title:'工作日的短訊',author:'Cardinals Linnet',date:'08 / 15',tag:'OBSERVATION',body:[
-    '我們各自忙的日子，訊息不一定多。R 有時候只會傳一張書頁的照片，或者問我今晚幾點回來。',
-    '有一回他傳來「路上小心」。我把那則訊息看了不只一次。',
-    '重案組有人問我是不是收到什麼好消息。是。'
-  ],related:['house-002']},
-  {id:'obs-060',folder:'obs',title:'有關本分類存在之必要性',author:'Cardinals Linnet',date:'08 / 01',tag:'OBSERVATION',body:[
-    '我今天認真想過，是否有必要維持如此詳細的私人觀察紀錄。',
-    '結論：有些內容確實只是我想記住，而不是任何需要量化的資訊。可以減少不必要的分類。',
-    '然後 Rio 走過來問我要不要一起喝茶。',
-    '備註：我決定保留這個資料夾。'
-  ],related:['obs-047']},
-  {id:'rio-001',folder:'shared',title:'關於我的丈夫',author:'Riot Linnet',date:'舊版共同資料夾',tag:'RESTORED',hidden:'recovered',body:[
-    '紅雀很擅長記住事情。不是只有案件，也包括我把書放在哪裡、什麼時候需要吃飯、哪種髮帶比較舒服。',
-    '他曾經問我，會不會覺得他管得太多。我不覺得。大部分時候，他在我還沒意識到不舒服之前就已經注意到了。',
-    '最近我開始習慣等他回家。這不是必要的安排，但我喜歡。',
-    '我知道他有時候會看著我笑。今天我問他原因，他說只是因為我在這裡。',
-    '我也喜歡他在這裡。',
-    '註：我們還有一份共同編輯的家庭筆記。那不是單獨屬於我的文件。'
-  ],related:['home-001']},
-  {id:'home-001',folder:'shared',title:'我們的家',author:'Cardinals Linnet / Riot Linnet',date:'共同編輯 · 最近更新',tag:'UNCLASSIFIED',hidden:'shared',body:[
-    '【Cardinals】週六記得去取書。路過市場時買奶油和水果。',
-    '【Riot】那家店的檸檬塔很好。可以再買。',
-    '【Cardinals】好。你喜歡的那一款我記得。',
-    '【Cardinals】下週三晚上可能會晚回家。如果太晚，先吃晚餐，不用等我。',
-    '【Riot】我知道。但我想等。',
-    '【Cardinals】那我會盡量早點回來，love。',
-    '【Riot】好。',
-    '【Riot】還有，玄關的備用傘我換了位置。你上次回家時忘了拿。',
-    '【Cardinals】謝謝你，darling。',
-    '【Cardinals】我們過得很好。',
-    '【Riot】嗯。我也這麼認為。'
-  ],related:['rio-001']},
-  {id:'bonus-001',folder:'bonus',title:'我是否過度依戀妻子',author:'Cardinals Linnet',date:'私人快取 · 未同步',tag:'BONUS',hidden:'bonus',body:[
-    '研究問題：我對妻子的關注是否已經過度？',
-    '檢核：工作能正常完成；下屬沒有因私人事務受到不公平對待；沒有妨礙 Riot 自己的工作；對方可以自由拒絕我的安排。',
-    '目前沒有證據顯示已經形成生活問題。',
-    '但是我似乎無法在一天之內只覺得他可愛一次。',
-    '補記：Riot 剛剛進來找我，坐在我腿上問我在寫什麼。我說一份私人評估。他點頭，然後抱住我。',
-    '最終結論：我有妻子。真是太好了。'
-  ],related:['bonus-002']},
-  {id:'bonus-002',folder:'bonus',title:'針對備忘錄的簡短回覆',author:'Riot Linnet',date:'私人快取 · 未同步',tag:'BONUS',hidden:'bonus',body:[
-    '紅雀說他的觀察紀錄可能太多。我不確定怎樣算太多。',
-    '如果那些紀錄讓他開心，而且沒有打擾到別人，應該沒有問題。',
-    '另外，他不需要透過我的動作判斷我是不是喜歡他。我可以直接告訴他。',
-    '我愛他。',
-    '不過他還是可以繼續寫。'
-  ],related:['bonus-001']}
+// --- 內容編輯區 -----------------------------------------------------------
+// 以倫敦時間 2026/12/18 為故事當日。改動紀念日時請一併修改三份九月筆記。
+const PIN = "2809"; // 日、月。遊戲用的分類鎖，請勿放入真實私人資料。
+const TODAY = "2026-12-18";
+const C = "Cardinals Linnet", R = "Riot Linnet";
+const FOLDERS = [
+ ['all','全部筆記','layers'],['todo','本日待辦','check'],['shop','購物清單','bag'],
+ ['food','食譜','pot'],['quick','隨手記事','pen'],['cal','行事曆','cal'],['diary','私人日記','book']
 ];
-const BASE_COUNT=NOTES.filter(n=>!n.hidden).length;
-const KEY='linnet-notes-save-v1';
-const defaultState=()=>({started:false,identified:false,recovered:false,shared:false,ending:null,selected:'sys-001',folder:'all',read:[],hints:0});
-let state=defaultState();
-try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&typeof saved==='object')state={...defaultState(),...saved,read:Array.isArray(saved.read)?saved.read:[]};}catch(e){}
-let searchQuery='';let toastTimer;
+// 每筆依序為代號、分類、日期、標題、內文及選填內容。每個換行會分成一段。
+const notes=[];
+function note(id,folder,date,title,body,extra={}){notes.push({id,folder,date,title,body,by:C,links:[],comments:[],items:[],...extra})}
+function journal(id,date,title,body,extra){note(id,'diary',date,title,body,extra)}
+const rio=(date,text)=>[R,date,text], card=(date,text)=>[C,date,text];
+
+note('today','todo',TODAY,'星期五，記得早點回家','',{
+ pin:2, time:'08:12',
+ items:['把乾洗店的收據放進皮夾','去市場買雞蛋、牛奶和鮮奶油','下班前確認週六晚餐的預訂','經過書店時，替 Rio 取書','睡前把大衣口袋裡的糖補回去'],
+ done:[0,1],after:'別把兩顆都放在同一邊。上回他摸到右邊那顆，過了兩個街口才想起來試試左邊。那天回家的路上，他一直牽著我的手。',
+ links:['shopping','reserve','bookshop']});
+note('shopping','shop',TODAY,'週末採買','',{
+ time:'07:50',items:['牛奶兩瓶','雞蛋一打','鮮奶油','茶葉、麵粉、無鹽奶油','黑巧克力','蜂蜜糖（小顆、金色包裝）'],done:[0,1,2],
+ after:'Rio 說家裡還有糖。這句話通常只代表他知道某本書後面還有，和廚房的糖罐有沒有關係很難說。',links:['custard','coat']});
+note('reserve','cal','2026-12-19','週六晚餐的預訂','18:30　｜　榆樹街，兩位。\n老闆說這個週末會重新供應幾樣以前的菜，問我們要不要照舊。上回坐的位子也可以先留。\n我問 Rio 想怎麼訂，他說他已經寫好了。翻了一遍訊息，什麼也沒找到。',{
+ pin:true, comments:[rio('2026-12-18 08:04','我寫在你以前的日記下面了。昨天晚上留了三則，都是關於明天的。按「最近備註」排就看得到。')],links:['today']});
+note('bookshop','quick','2026-12-17','書店取書單','訂單 6137，兩冊。書店街角的門在修，從花店那頭進去。\n店員問我需不需要包成禮物。我剛要說好，Rio 已經從我身後探出頭來問是不是他的書。\n還是請他包了。Rio 自己挑的紙。',{links:['today','ribbon']});
+note('custard','food','2026-12-16','焦糖布丁，第三次配方','四只小烤杯。牛奶 300 ml、鮮奶油 100 ml、全蛋兩顆、蛋黃一顆、細砂糖 30 g。焦糖另算。\n蛋液過篩兩次。熱水到杯子一半高，150°C 烤到中心還有一點晃，放涼冷藏。\n焦糖比上次多熬幾秒。Rio 把最後一口留了很久，空盤子擱回桌上時，問我剩下那兩個是不是也有安排。',{links:['shopping','feet']});
+note('saturday','todo','2026-12-12','出門前','',{items:['帶兩把傘','帶 Rio 的圍巾和遮光眼鏡','教會資料放到車上','去取新的書架層板'],done:[0,1,2,3],after:'回來只剩一把傘。明天下班去問問。',comments:[rio('2026-12-12 21:30','兩把都在。你出門前把其中一把放回去了，說我們可以撐同一把。')]});
+note('ribbon','shop','2026-12-10','髮帶和洗髮精','黑色細緞帶，選背面柔軟的。舊的那條有一截會勾到頭髮。\n洗髮精照上次的買。Rio 說喜歡我用的那瓶，兩個人一起用就好了。\n買大瓶。',{links:['braid','bookshop']});
+note('toast','food','2026-12-08','吐司要烤多久','厚切，退冰再烤。外面要脆，裡面還是軟的。第二輪縮短半分鐘。\n今天 Rio 把我盤子裡那片拿走了，理由是「你的比較脆」。下次應該直接做兩片一樣脆的。或者繼續讓他拿我的。',{comments:[rio('2026-12-09 08:10','兩片一樣脆的話我要有奶油的那片。')]});
+note('soup','food','2026-12-05','冰箱裡的湯','高湯分小盒，寫上日期。喝之前再放胡椒。最上層那盒有加薑。\n給 Rio 留的那碗裝在有把手的杯子裡，看書時一隻手就能拿。',{links:['late']});
+note('team','cal','2026-12-04','組裡聚餐','19:00　｜　八位，長桌。\n訂好位置後有三個人分別過來問我有沒有算上 Rio。最後一個還站在我旁邊看著我把人名一個個寫下來。\n有。第一個就是他。',{links:['message']});
+note('coat','quick','2026-11-30','送洗前先檢查口袋','右邊一顆蜂蜜糖，左邊兩顆，還有一小張摺好的糖紙。\n乾洗店上次問我要不要把東西丟掉。幸好先打了電話。',{links:['sugar','shopping']});
+note('lemon','food','2026-11-21','檸檬塔試作','第一次，太酸。第二次，塔皮偏厚。第三次，減一點檸檬汁，塔皮再擀薄一些。\n第三次的結果很好。Rio 吃了第二塊，腳尖有動，還問我明天有沒有。',{links:['feet','sweet']});
+note('photos','quick','2026-10-02','相簿背面要寫的字','大張的是婚禮那天拍的，別和小張的混在一起。\n小張那張是辦完結婚登記，兩個人站在門口笑得眼睛都睜不開。Rio 說每年過結婚紀念日都要照這張的日期算。\n記得日記資料夾也是用登記那天。日放前面，月放後面。',{links:['flowers','leave']});
+note('leave','cal','2026-09-28','兩個人的休假','全天　｜　已跟組裡換好班。\n早上不要設鬧鐘。中午去登記處門前，照著相簿裡那張再拍一次。晚餐在家吃。\n把手機交給 Rio，他說上次我舉太高了。',{links:['flowers','photos','wedding']});
+note('flowers','shop','2026-09-26','九月的紀念日晚餐','花店收據夾在冰箱上。27 日傍晚取花，隔天才是結婚紀念日，回家先放客房。\n記得跟組裡確認休假。上次 Rio 為了找花瓶進客房，我在門口跟他講了十分鐘的天氣。',{items:['白色小蒼蘭','洋梨兩顆','烤雞用的迷迭香'],done:[0,1,2],links:['leave','photos']});
+note('notes','quick','2026-08-01','換手機後要做的事','舊手機的相簿轉過來了。錄音也在。把更早以前紙本日記的掃描檔放進私人日記，照原來的日期排。\nRio 問以前寫的他可不可以看。我說當然可以，看到想說的話，就用底下那個小對話框。\n他問我為什麼要笑。總不能告訴他，我已經開始期待收到第一則留言了吧。',{links:['photos','shoulder']});
+
+// --- 私人日記。備註保留各自的日期，排序不改變原文。---
+journal('phone','2026-12-16','手機在他那裡','洗完澡才想起手機放在客廳。走出去看見 Rio 窩在沙發角落，拿著我的手機，正把畫面上一張照片放大。\n我以為他在看上禮拜拍的照片。他說：「你以前寫字好用力，下一頁都看得見。」\n他在看我十幾年前的日記。\n我去廚房倒了兩杯水，回來把他連毯子一起抱到腿上。他看一頁，我陪著想一頁。有幾件事我自己都忘了，他居然還記得。\n他看得很高興。我可能比他還高興。',{links:['notes','borrow','pillow','match','shoulder','missing']});
+journal('feet','2026-11-18','焦糖布丁','今天做了六個布丁，原本打算明天帶兩個到辦公室。Rio 吃第三個的時候，兩隻腳又在餐桌底下偷偷勾了起來。\n我笑得太明顯，他低頭看了一眼，乾脆把腳放到我膝蓋上繼續吃。\n明天還是路上買點別的帶過去吧。',{links:['custard','lemon'],comments:[rio('2026-12-15 22:10','我沒有偷偷勾腳。'),card('2026-12-15 22:12','我知道，darling。你自己沒發現。'),rio('2026-12-15 22:13','你為什麼連這個都要記？'),card('2026-12-15 22:14','因為真的很可愛。')]});
+journal('braid','2026-11-14','比昨天快了三分鐘','今天把辮子拆開重編了兩次。第三次總算鬆緊合適，耳前的兩束也留得剛好。\nRio 一直坐在床沿看書。我說好了，他把書翻過一頁，頭靠著我的手心待了一會兒，才說謝謝。\n其實我一點也不急著編完。',{links:['ribbon'],comments:[rio('2026-12-14 20:16','我知道。你今天編完了還拿梳子在我背上比了半天。')]});
+journal('sofa','2026-11-10','沙發尺寸','家具行來電話，問我是不是還在看那張大一點的沙發。我說家裡這張坐兩個人綽綽有餘。\n講電話的時候 Rio 正在往我腿上爬。我把報紙挪到一邊，順手把他的頭髮從我們中間撥出來。\n掛掉電話才想起，我已經很久沒坐過另一邊了。',{links:['shoulder','phone']});
+journal('shirt','2026-10-31','藍襯衫','找了一早上的襯衫，最後自己走進廚房，問我有沒有咖啡。\n袖子捲了三摺還是碰得到杯口。我替他重捲了一次，問他要不要買幾件合身的家居服。他低頭看看自己，很疑惑地說已經有了。\n好吧。明天去替我自己買。');
+journal('late','2026-10-20','加班','下午那場會議開得太久，出來的時候連樓下都熄燈了。回到家，廚房有一杯湯，旁邊貼了張紙條，寫著「把手在右邊」。\n我還在想這件事有什麼好特別提醒的，才看見左邊那隻杯耳斷了，Rio 用另一隻杯子套在外頭，怕我端錯。\n進臥室的時候他醒了一下，問我喝了沒有。我說喝了。他往裡挪了一點，把被子掀給我。\n明天早點回來。',{links:['soup']});
+journal('sugar','2026-10-11','糖罐是空的','我答應過不動他藏在家裡的糖。今天拿拉丁文辭典的時候，有一顆從後面滾下來，連糖紙都褪了色。\n我問他，既然想吃的時候隨時都可以買，為什麼還要藏？他說，有時候很想吃一顆糖，伸手一摸，發現以前的自己剛好留了一顆給他，就會很高興。\n我把那顆放了回去。旁邊還有點空位。',{links:['coat','today'],comments:[rio('2026-12-13 16:52','你是不是想問我有沒有找到你放的那兩顆？'),card('2026-12-13 16:53','找到了嗎？'),rio('2026-12-13 16:54','嗯。很高興。')]});
+journal('message','2026-08-15','一則短訊','Rio 很少在我上班的時候傳訊息來。今天開完會，手機上有一張書頁的照片，接著一句「傳錯了」。\n過了一會兒，又多了一句「不過我現在有點想你」。\n有人問我是不是收到什麼好消息。是。',{links:['team','training','missing']});
+journal('missing','2025-02-13','有點想念萊歐特','下午在外地開會，中間休息十分鐘。茶水間有一碟獨立包裝的小餅乾，撕開來，兩片都斷在同一個地方。\nRio 吃這種餅乾有個習慣，會把兩片斷的拼一拼，湊出一片完整的給我，自己吃剩下來的小塊。有一次我也照樣拼了一片還給他。兩個人在餐桌上換了三次，最後茶都涼了。\n今天我把餅乾拼好，手往旁邊伸了一下。旁邊是熱水壺。\n早上出門前才親過他，晚上八點就能到家。下午三點十七分，因為兩片碎餅乾，忽然很想念我的妻子。\n問了櫃檯，樓下就買得到。帶了一盒回去。',{links:['message','toast','phone','supper'],comments:[rio('2026-12-07 16:03','那一次我想讓你吃完整的，因為你一直在看我手裡那片。'),card('2026-12-07 16:06','親愛的，我在看你。')]});
+journal('warm','2024-08-29','關了燈以後','Rio 半睡半醒地說我很暖。我怕他熱，鬆了一下手，他立刻把我的手拉回去，還很不高興地往我懷裡擠。\n我問他剛才說什麼。他閉著眼睛說：「我在誇你。」\n好。謝謝。明天也會繼續努力。',{links:['sofa']});
+journal('wedding','2020-09-28','今天，我們結婚了。','',{blank:true,links:['morning','leave']});
+journal('morning','2020-09-29','昨天那一篇','昨天只來得及打標題。原本想等晚上回到房間慢慢寫，後來 Rio 叫了我一聲「老公」，我就把手機放下了。\n今天早上比他早醒了一點，側過身看見他的左手放在我枕頭上。昨晚摘下來又戴回去好幾次的戒指還好好地在那裡。\n我的妻子是 Riot Linnet。\n打出來看了一遍。還想再看一遍。',{links:['wedding','proposal','ring'],comments:[rio('2026-12-12 09:44','你昨天又把這篇打開看了一遍。'),card('2026-12-12 09:45','今天也看了。')]});
+journal('ring','2019-12-24','戒指盒','早上醒來，Rio 趴在我旁邊，把左手舉到眼前，慢慢地轉。窗簾的縫裡漏了一點光，他就把戒指轉到那一點光底下去。\n看了半天，忽然問我盒子在哪裡。我從床頭櫃拿給他，他打開來看了看，又遞還給我。\n「紅雀，我昨天睡著了。」\n我說我知道。他把戒指褪下來，放回盒子裡，左手伸給我。\n「這次我想看。」\n於是我又替他戴了一次。這次到第二個指節就有點難戴了。他一直想跟我牽手。',{links:['proposal','hands','morning'],comments:[rio('2026-12-09 22:31','我還想看看你當時的表情。'),card('2026-12-09 22:34','和你想的一樣嗎？'),rio('2026-12-09 22:35','我以為你會笑。結果還得去拿面紙。')]});
+journal('proposal','2019-12-23','今天在家裡向 Rio 求婚了','戒指買回來以後，我試著在家裡找一個他看不見、我又隨時拿得到的地方。後來覺得自己多慮了。盒子放在我那疊襪子底下，他連續三天來翻我的抽屜，三次都只拿了最上面的一雙。\n今天下午他在家裡睡著了。我回房間的時候，他側身睡在我這邊，左手攤在我的枕頭上。我坐在床邊看了一會兒，去抽屜裡拿了那只盒子。\n戒指很合適。套到他左手無名指上的時候，他稍微動了一下，抓住我的手指，又睡了大半個鐘頭。我就那樣坐著，把待會兒要說的話從頭到尾想了好幾遍。\n他醒來先叫了我一聲，抬手要把頭髮勾到耳後，手抬到一半停住了。他看了看戒指，又抬起眼睛看我。我才剛問完「Rio，你願不願意跟我結婚」，眼淚就順著他的臉頰掉到枕頭上。\n老天。我從來沒見過他這樣哭。伸手去擦，另一邊又掉下來了。我把他抱起來，他一面點頭，一面抓著我的衣領，好不容易才說出一句「我願意」。\n他在我懷裡趴了很久。我問他還好嗎，他想了想，小聲跟我說：「紅雀，我不知道這麼幸福的時候要怎麼辦。」\n我原本還能好好地替他擦眼淚的。\n後來我們兩個人共用一條手帕。他擦完自己的臉，捧著我的下巴替我擦，擦到一半又低頭去看手上的戒指。我只好趕快把手帕拿回來。\n寫到這裡，他從被子裡伸出一隻手，問我還要多久。我說就差最後一句。\n我要跟萊歐特結婚了。',{time:'23:48',links:['ring','keys','wedding'],comments:[rio('2026-12-09 22:18','我記得你那時候說，先抱著你好了。'),card('2026-12-09 22:20','那有用嗎？'),rio('2026-12-09 22:21','有。後來再遇到這種事，我就知道該怎麼辦了。')]});
+journal('keys','2018-03-08','多了一把鑰匙','我原本空了兩層書架給 Rio。搬了第一趟之後我去樓下買捲尺，第二趟回來，兩個人坐在地板上重新量了整面牆。\n吃晚飯前他出門去買茶，回來自己開的門。我在廚房聽見他說「我回來了」，手上還端著鍋子就跑了出去。\n希望他明天也這麼說。',{links:['thursday','kiss','proposal'],comments:[rio('2026-12-11 18:15','你跑出來的時候鍋子裡還有兩顆蛋。'),card('2026-12-11 18:19','我以為你不記得了。'),rio('2026-12-11 18:20','記得。我現在也很喜歡回家。')]});
+journal('kiss','2017-06-24','第一次親吻','送 Rio 回去，在他家門口說了晚安。他拿出鑰匙，沒有開門，轉過來問我：「你今天還不打算親我嗎？」\n我到現在還很在意那個「還」字。\n我說想，問他現在可以嗎。他點了頭。我伸手把他頰邊那束頭髮撥到耳後，低下頭，輕輕親了他一下。\n我想過很多次第一次吻他會是什麼感覺。真的親到的時候，最清楚的居然是他伸手扶住了我的手肘。我一站直，他的手就順著我的袖子滑下去，握住了我的手腕。\n「就這樣？」\n這回我記得先問清楚。他說時間太短，還來不及親我。\n第二次他就來得及了。\n我剛才在自己家門口站了好一會兒，才想起來鑰匙一直拿在手上。',{links:['hands','yes','keys'],comments:[rio('2026-12-10 22:29','前兩次送我回去，你都替我把頭髮撥到耳後，然後說晚安。'),card('2026-12-10 22:31','所以那兩次你也在等我？'),rio('2026-12-10 22:32','嗯。第三次我決定問一下。')]});
+journal('hands','2017-06-05','第一次牽手','已經躺下了，還是想把剛才漏掉的一點寫下來。\n今天第一次牽他的手。走了大概半條街，我的手心就開始出汗。碰巧他要把書換到另一邊拿，我趕緊鬆手，偷偷在褲子上擦了一下。\n等我擦完，才發現 Rio 還站在原地，書已經換好手，空出來的那隻手就停在我們兩個人中間。\n我以為今天能牽到一次就很好了。那時候才曉得，原來中途鬆開了，他也會等我牽回去。\n還有，走到他家門口的時候，是我先捨不得鬆手的。這件事我承認。',{time:'23:52',links:['yes','sister','kiss','ring'],comments:[rio('2026-12-10 22:20','我是在等你把手擦乾。'),card('2026-12-10 22:21','那麼明顯嗎？'),rio('2026-12-10 22:22','你擦的是我那一側的褲管。')]});
+journal('yes','2017-06-05','他答應了','我很確定自己問得夠清楚。「我想和你交往。你願意嗎？」他說願意。\n走到下一個路口，Rio 忽然停下來，問我是不是還有什麼話想說。\n我說我想牽他的手。他說好，然後把手伸給我。\n回程走了四十分鐘。平常只要十五分鐘。我帶他繞了遠路，希望他沒發現。',{comments:[rio('2026-12-10 22:13','發現了。第二次經過郵筒的時候。'),card('2026-12-10 22:15','怎麼沒提醒我？'),rio('2026-12-10 22:16','提醒了你就會送我回家。')],time:'22:36',links:['hands','sister','kiss','secondDate']});
+journal('pie','2016-12-02','榆樹街的兩份晚餐','我點了牛肉派，Rio 選烤鱈魚。他把魚吃完，安安靜靜地看著我切開酥皮。分了他一半，他又認真把盤子裡最後三顆馬鈴薯分給我兩顆。\n回家路上問他魚好不好吃，他說好吃。問他下次點什麼，他說要跟我一樣。',{links:['dinner','sweet'],comments:[rio('2026-12-17 21:24','週六主餐我們各點一份牛肉派。這次你可以吃完自己的。')]});
+journal('secondDate','2016-03-13','同一個展，第二次','Rio 今天又去了一趟手稿展。跟我。\n昨天傍晚他打電話來，問我今天有沒有空。他說昨天看到一本很小的時禱書，有一頁的邊角畫了隻兔子在追獵犬，他覺得我一定會喜歡。館內不許拍照，所以想帶我去看。\n我喜歡。那隻兔子拿著一根比自己還長的號角，狗嚇得兩隻耳朵都飛了起來。\n看完我問他，昨天那位先生也覺得好笑嗎？Rio 很意外，說他沒跟他提過。\n「我看到的時候就想給你看。」\n幸好展廳裡很暗。我今天大概比那隻兔子更值得一看。',{links:['rival','brother','dinner','yes'],comments:[rio('2026-12-08 20:50','你笑得很開心。我後來去買了那一頁的明信片。'),card('2026-12-08 20:52','一直夾在我那本地圖集裡。')]});
+journal('rival','2016-03-10','短暫落敗於情敵','本來只打算寫「落敗於情敵」。想了想，還是擅自加上了「短暫」兩個字。\n我等了兩個禮拜，總算把週六空出來，想約 Riot 去看那個只展三天的手稿展。今天問他，他說有人先約了。就是上次散場以後，繞了半個大廳過來替他拿外套的那位先生。\n我還抱著一點希望，問他們幾個人去。兩個。\n最糟的是，那個人確實很體貼。他特地約了閉館前人比較少的時段，還記得先問館方哪幾間展廳沒有天窗。我原本也打算這麼做。\n我跟 Rio 說祝他們玩得開心。這是真心的。\n至於回來以後把那張展覽簡章摺成一個很小很小的正方形，也是我做的。',{links:['brother','secondDate','dinner'],comments:[rio('2026-12-08 20:42','原來你也想去。你那天只問我星期六有沒有空。'),card('2026-12-08 20:45','我怕再多問兩句，你會聽出來我在吃醋。'),rio('2026-12-08 20:47','紅雀，你那天連他要穿什麼都問了。')]});
+journal('sweet','2015-07-10','沒有分到的那一口','榆樹街的夏季菜單換了。今天有檸檬塔、烤梨和焦糖布丁。我以為他點檸檬塔就不會想吃我的布丁，連小湯匙都沒多拿。\n吃到最後一口，他的眼睛一直跟著我的湯匙走。我只好問他要不要。他點頭，說可以拿最後一口塔跟我換。\n塔已經吃完了。我還是給了他。',{links:['pie','dinner'],comments:[rio('2026-12-17 21:31','這週六甜點留一份檸檬塔，拿兩支叉子。我記得還欠你一口。')]});
+journal('dinner','2014-04-12','今天和 Riot 吃了晚餐','榆樹街那間餐廳比我記得的亮。我到得早，請他們把靠窗的桌子換成裡面書櫃旁的小圓桌。Rio 進來時還戴著眼鏡，坐下沒多久就摘了。\n他說這裡很好。回家以前在門口站了一會兒，拿了張名片，夾進書裡。\n不知道他以後還願不願意跟我一起出門。我很希望還有下一次。',{links:['borrow','shoulder','sweet','rival'],comments:[rio('2026-12-17 21:18','我記得那間餐廳。週六還坐書櫃旁的小圓桌好嗎？名片還夾在書裡。')]});
+journal('shoulder','2013-11-09','坐過了兩站','Riot 在公車上睡著了，頭靠在我肩上。我沒敢動，怕吵醒他。\n其實到站的時候，按鈴就可以叫醒他。我看著車門開了又關，到了下一站，又做了一次一樣的事。\n現在左手還有點麻。要是可以一直這樣就好了。',{comments:[rio('2026-12-16 22:09','現在可以一直這樣了。')],links:['busStop','phone','sofa']});
+
+// --- 少年時期、家裡與朋友。topic 供日記搜尋用，保留原本的閱讀版面。---
+journal('borrow','2012-06-21','下星期四以前','Riot 今天問我，那本書能不能再借他一個星期。我說不用急，我已經看過了，等他哪天看完再還就行。\n剛剛才想到，原本下星期四就可以見他。\n我把過去幾個星期的行事曆翻了一遍。還書、借書、拿他替我找的那篇文章。每次都是碰了面，還沒說到兩句話，我就先想好下次要帶什麼來給他。難怪最近一直覺得自己的書不太夠。\n其實也可以問他，下星期四要不要一起出來走走。光是這樣問，他應該不至於以為我在追他吧。我還沒想好要怎麼追。\n先寫在這裡。別又一拿起電話就問他書看到哪裡了。',{topic:'暗戀',links:['thursday','first','dinner'],comments:[rio('2026-11-20 18:12','你借我的那本書裡有一張清單，列了七本書。我一直以為是推薦書單。'),card('2026-11-20 18:15','其中有兩本我連買都還沒買。')]});
+
+journal('thursday','2012-06-28','四十三分鐘','星期四。沒見到他。\n傍晚他打電話過來，問我書裡有個地名是不是印錯了。我們找了兩張地圖，後來不知道怎麼就說到小時候討厭吃的東西。他說他小時候很討厭魚刺。我說那算什麼，誰會喜歡吃魚刺？他在電話那頭笑了好久。\n講到一半他那邊有水燒開的聲音，他叫我等一下。我就把聽筒貼在耳朵上，聽他開櫃子、拿杯子、關櫃子。過了一會兒，他離得很近地說了聲「我回來了」。\n掛斷前他跟我道歉，說為了一個地名耽誤我四十三分鐘。我差點告訴他，那個地方我在第二分鐘就找到了。',{topic:'暗戀',links:['borrow','pillow','keys'],comments:[rio('2026-11-20 18:23','我也找到了。'),card('2026-11-20 18:26','什麼時候？'),rio('2026-11-20 18:27','打給你以前。我想知道你會不會也覺得那張地圖很奇怪。')]});
+
+journal('pillow','2012-06-28','我明天要把床移到另一面牆','補記。剛才寫完，想起他在電話裡笑的聲音，沒忍住，把臉埋進枕頭裡在床上滾了兩圈。第二圈膝蓋撞到牆。\n姐姐來敲門問我是不是摔下床了。我說沒有，順手把枕頭摟回來，翻了個身，正好跟站在門口的她對上眼。\n她問：「你剛才是不是抱著枕頭叫人家的名字？」\n我說她聽錯了。她說好，那她去跟爸媽說我只是在練習游泳。\n吃宵夜的時候誰都沒提這件事。我以為已經過去了。剛才爸爸拿著捲尺上來，叫我幫他扶一下床頭，說再往外挪個幾吋，應該就夠我轉身了。',{topic:'家人 家庭 姊姊 父母',time:'23:14',links:['thursday','supper','sister'],comments:[rio('2026-11-20 18:34','紅雀，我可以問你一件事嗎？'),card('2026-11-20 18:35','……可以。'),rio('2026-11-20 18:36','你叫我做什麼？'),card('2026-11-20 18:39','我那時候很想抱你。'),rio('2026-11-20 18:40','那你先把手機放下。')]});
+
+journal('picture','2012-09-15','最後一排，靠左','今天收到上個月的合照。我跟 Riot 並肩站在最後一排，前面蹲著兩個傢伙。拍的時候有人在我旁邊說了句很蠢的話，大家都在笑，他也轉過頭來看。\n我很喜歡這張。可惜我盯著他看得太明顯了。要是有人問，我就說當時有人在叫我。\n挑照片的時候店員說可以把前面兩個人裁掉。我差一點就點頭了。想想還是算了，那兩個是我很好的朋友，何況裁完看起來像我跟他兩個人特地去拍的。\n……我又去洗了一張。',{topic:'暗戀',links:['pillow','busStop','party'],comments:[rio('2026-11-21 10:02','小張的那張在你皮夾裡。大張的呢？'),card('2026-11-21 10:05','也在。得把小張的先抽出來。')]});
+
+journal('busStop','2013-04-13','差一點就說了','今天送 Riot 去搭車。他走在靠馬路的那一側，一路低頭看手裡那張紙。我跟他換了位置，他很順手就把紙往我這邊挪了一點，讓我也能看。\n到了站牌底下，他突然問我最近是不是有喜歡的人。\n我說有。他問：「我認識嗎？」\n我本來想開個玩笑，說你每天早上刷牙的時候應該都見得到。可是他把那張紙摺好收進口袋，轉過來，很專心地等我回答。我突然就不敢講了。\n最後我說，很熟。他點點頭，說那如果有什麼需要他幫忙的地方，可以告訴他。\n回來的路上倒想出一件。下次我再送他去搭車，能不能請他陪我多等一班？',{topic:'暗戀',links:['picture','night','shoulder'],comments:[rio('2026-11-23 19:46','有一陣子我在想，你跟我認識的人裡，到底還跟誰那麼熟。')]});
+
+journal('supper','2013-07-14','星期天的烤馬鈴薯','媽媽今天終於肯把星期天的烤馬鈴薯交給我。她答應不插手，還特地搬了一把椅子坐在廚房門口，帶著茶和報紙。\n我瀝乾水，她在報紙後面咳了一聲。我把鍋蓋蓋回去搖了幾下，讓馬鈴薯邊上起毛。報紙很滿意地翻了一頁。\n爸爸進來偷吃，燙得半天說不出話，還堅持要再拿一塊去給媽媽。我看著他把那一塊吹涼，挑最酥的一角朝外，才送到她嘴邊。\n晚餐後我問爸爸，他們剛在一起的時候是誰先開口的。他說是他。媽媽從客廳喊，叫他把在她家門口來回走了六趟那一段也講給我聽。\n我搬了剛才那把椅子坐下來。',{topic:'家人 家庭 父母',links:['pillow','sister','toast']});
+
+journal('match','2013-10-12','下次誰都不許再提身高','宿舍樓際五人制足球賽。大家一致認為我站在球門中間就能擋掉大半個球門。我提醒他們，從上一次當守門員到現在，我已經換過兩次學校了。沒人理我。\n開場不到一分鐘，被人從兩腿中間踢進去一球。\n中場換了人。我去踢前面，室友守門。他倒是守得特別好，連撲了三球，最後一球整個人抱著球躺在地上，衝我大喊：「你看！腿短有腿短的好處！」\n我們三比二贏了。洗完澡下樓吃東西，他一瘸一拐，我也一瘸一拐。到樓梯口兩個人同時伸手要扶對方，差點一起摔下去。\n明天早上誰先下得了床誰去買早餐。他睡前已經把錢放到我桌上了。',{topic:'朋友 球賽 運動競賽 大學',links:['night','training','party']});
+
+journal('night','2013-10-13','凌晨兩點，還有人醒著嗎','隔壁床問這句話的時候，大家都沒理他。過了一會兒，他又很輕地問了一遍。我把檯燈打開，發現另外兩個人也都睜著眼睛。\n他跟女朋友分手了。傍晚的事，怕掃了大家贏球的興，一直沒說。\n我們把比完賽買的麵包拿出來分。他講到一半停了很久，問我們能不能先聊點別的。於是花了二十分鐘，認真檢討我到底得把腿併多緊，才能不讓那顆球滾進去。他總算笑了。\n快三點，他問我有沒有喜歡過誰，喜歡到光是想到有一天不能再跟對方說話，就覺得很難受。\n我說有。他往牆裡面挪了一點，讓我坐得舒服些。後來換他聽我講。\n早上八點補記。沒一個人起得來。早餐錢還在桌上。',{topic:'朋友 大學 宿舍夜談',time:'08:02',links:['match','busStop','brother']});
+
+journal('party','2014-02-15','壽星在冰箱旁邊','今晚去朋友的生日派對。到的時候他正在廚房切檸檬，問我要喝什麼。我說等等再拿，先幫他把冰塊端出去。半個鐘頭以後回來，他還在原地，連外套都沒脫。\n我接了他手裡的刀，把人趕出去玩。結果不知道為什麼，客廳那群人陸陸續續跟進來了。最後廚房裡擠了十幾個人，水槽邊有兩個在跳舞，壽星本人坐在冰箱旁邊的地上，唱得比音響還大聲。\n切蛋糕以前他把我叫過去，硬要分我一半蠟燭吹。說他今年的願望去年就許過了，多半沒什麼用，讓我試試。\n我吹熄了四根。剩下那根怎麼吹都會自己亮。這群混帳買了整包整人蠟燭，就為了拍我最後那個表情。\n照片我收到了。笑得最好看的那個就是我。',{topic:'朋友 生日派對 大學',links:['match','picture','training']});
+
+journal('training','2015-10-17','輸了兩秒','警校那時候一起練跑的傢伙今天終於贏了我。五公里，兩秒。他衝過終點先低頭停錶，又退回來兩步，看我的錶。\n我說你贏了。他說你最好沒有故意讓我。\n我累得彎腰，兩隻手撐在膝蓋上，請他仔細看看我現在這副德性。他看完非常滿意，抱著我的頭在我額頭上結結實實親了一口。旁邊替我們顧外套的朋友說早知道剛才就該一直錄下去。\n吃早餐時他才承認，這半年每個星期三都偷偷多跑一次。難怪每次約他出來，他都說要去陪他姑媽。\n下週三我也要去陪他姑媽。約好了，六點，公園南門。',{topic:'朋友 警校 體能訓練 運動競賽',links:['match','party','brother']});
+
+journal('brother','2016-03-11','去找了二哥','下班去找二哥。他打開門看了我一眼，問要不要出去走走。我說不用。他說好，那就進來幫他把床單摺了。\n那條床單大得要命。我們一人捏著兩個角，來回對摺。我說了展覽的事，說那個人比我早一步，也說了他特地問過展廳有沒有天窗。二哥聽完，說那人挺細心的。\n我說是啊。我就是很討厭他連這個都想到了。\n話一出口我自己都覺得難聽。二哥倒是笑了，說：「謝天謝地。我還以為你今天特地過來，是想勸我也喜歡他。」\n我這才跟他說，我有點怕。要是哪天 Riot 真喜歡上別人，我大概還是會聽他講那個人有多好，送他回家，跟他說晚安。然後呢？那天晚上我要去哪裡？\n二哥把摺好的床單擱到我手上，說：「來我這裡啊。你今天不就找得到路？」\n今晚睡他家。剛才他翻遍了櫃子，原來乾淨的床單只剩我們摺好的那一條。',{topic:'家人 家庭 哥哥 感情挫折',links:['rival','secondDate','night','sister']});
+
+journal('sister','2017-06-06','家裡的電話','我本來只想打給姐姐，跟她說我和 Riot 在一起了。她聽完說等一下，接著是一陣很大的雜音，有人把椅子拖開，媽媽在遠處喊「你按錯了，那個是靜音」。\n等她說「好了，你再講一次」的時候，客廳裡應該已經坐齊了。\n這次是爸爸先恭喜我。媽媽問我昨天有沒有睡好。姐姐問我需不需要把床再往外搬一點。我說謝謝，我現在住的地方，床兩邊都能下去。\n掛電話以後，二哥另外傳了條訊息，問我今晚還過不過去。他開球前會叫披薩。\n當然去。答應陪他看球都答應兩個星期了。\n不過我先跟他說好了，中場休息的十五分鐘歸我。我要把昨天回家那四十分鐘，從頭講給他聽。',{topic:'家人 家庭 父母 哥哥 姊姊',links:['pillow','brother','yes','hands'],comments:[rio('2026-12-04 20:12','那天晚上你打給我的時候，你哥哥在旁邊笑什麼？'),card('2026-12-04 20:17','我說想聽聽我男朋友的聲音。他說這是他那晚第九次聽見「我男朋友」。'),rio('2026-12-04 20:18','可惜。你那天對我只說了一次。')]});
+
+// 預訂完成之後的回憶與尾聲
+journal('first','2012-05-06','不知道他會不會喜歡我','今天下雨，他站在屋簷底下等我一起走。其實我有帶傘，可他已經把傘往我這邊斜了，所以我沒說。\n寫到這裡很想替自己辯解一下。我一路都在替他拿書。\n我想了半天，還是猜不出來。如果有一天我告訴他，我很喜歡他，他會不會也喜歡我？',{gate:'booked',comments:[rio('2026-12-18 16:51','會。')],links:['borrow','saturday','yes']});
+journal('after','2026-12-18','今天沒什麼特別的事','在停車場看見一則備註，只有一個字。坐回車裡，把十幾年前那篇又從頭看了一遍。\n回家時 Rio 正在玄關拆書，抬頭看見我就笑了，問我是不是看見了。我說是，能不能請他再說一次。\n他放下書，走過來抱住我，很認真地說：「我喜歡你。」\n我提醒他，原本好像沒有這麼多字。\n他說：「我知道。今天的份也一起說了。」',{gate:'end',time:'22:06',comments:[rio('2026-12-18 22:12','明天的份等明天再說。')],links:['first','tomorrow','today']});
+note('tomorrow','shop',TODAY,'明天，出門以前','',{by:R,gate:'end',time:'22:19',items:['牛奶','替紅雀把乾洗的外套領回來','買他上次說很好吃的那種薄荷糖'],after:'他總是記得我喜歡什麼。我也想多記住一些他的事情。\n薄荷糖放在他左邊的口袋。右邊要留給我放手。',links:['hands','today','after']});
+journal('bonus','2026-12-01','我是否過度依戀妻子','今天開完會，組裡有人問我，為什麼明明只是去買個三明治，回來會帶著兩條緞帶。\n工作都按時做完了。在店裡也沒有耽誤多久。Rio 喜歡那個顏色，正好放在櫥窗裡。我想了半天，這件事應該沒有什麼問題。\n剛才 Rio 進來問我在寫什麼。我說在做一份私人評估。他點點頭，坐到我腿上，繼續看他的書。\n我有妻子。真是太好了。',{gate:'end',comments:[rio('2026-12-18 22:21','你買了三條。另一條綁在我今天拆的書上。')],links:['ribbon','bookshop']});
+// --- 介面與本機進度 -------------------------------------------------------
+const paths={
+ layers:'M3 7l9-4 9 4-9 4z M3 12l9 4 9-4M3 17l9 4 9-4',
+ check:'M20 12v6q0 3-3 3H6q-3 0-3-3V6q0-3 3-3h10M8 11l4 4 9-10',
+ bag:'M4 7h16l1 14H3zM8 10V6a4 4 0 0 1 8 0v4',
+ pot:'M4 11h16v5q0 4-4 4H8q-4 0-4-4zM2 14h2m16 0h2M3 8h18M10 5h4',
+ pen:'M13 5H6a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-6M9 15l1-4 9-9 3 3-9 9zM17 4l3 3',
+ cal:'M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM7 2v6m10-6v6M3 10h18M8 14h1m3 0h1m3 0h1m-9 3h1m3 0h1',
+ book:'M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4Q16 3 12 6v15',
+ lock:'M5 10h14q1 0 1 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 1-2M7 10V7a5 5 0 1 1 10 0v3m-5 5v2',
+ tip:'M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zm1 4h4',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9a3 3 0 1 1 5 2q-2 1-2 3m0 3h.01',
+ search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6',
+ star:'M12 2l3 6.4 7 .9-5.2 5 1.4 7-6.2-3.5-6.2 3.5 1.4-7-5.2-5 7-.9z',
+ left:'M15 6l-6 6 6 6', right:'M9 6l6 6-6 6', close:'M5 5l14 14M19 5L5 19',
+ link:'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2',
+ done:'M4 12l5 5L20 6',chat:'M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6q0-2 1-2',
+ pin:'M14 3l7 7-4 1-4 4-1 4-8-8 4-1 5-5zM8 15l-6 7', arrow:'M3 12h17m-7-7 7 7-7 7'
+};
 const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const sub=s=>String(s).replaceAll('{subject}',state.identified?'Riot':'R');
-const folders=[{id:'all',name:'全部筆記',en:'All Notes'},{id:'house',name:'家庭事務',en:'Household'},{id:'food',name:'食譜',en:'Recipes'},{id:'obs',name:'私人觀察',en:'Observations'},{id:'shared',name:'共用資料夾',en:'Shared Notes'},{id:'bonus',name:'隱藏快取',en:'Hidden Cache'}];
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
-function readable(n){return !n.hidden||(n.hidden==='recovered'&&state.recovered)||(n.hidden==='shared'&&state.shared)||(n.hidden==='bonus'&&!!state.ending)}
-function available(){return NOTES.filter(readable)}
-function visibleFolders(){return folders.filter(f=>!['shared','bonus'].includes(f.id)||(f.id==='shared'&&state.recovered)||(f.id==='bonus'&&state.ending))}
-function phase(){return state.ending?4:state.shared?3:state.recovered?2:state.identified?1:0}
-function notify(message){const t=$('#toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3500)}
-function renderFolders(){const all=available();$('#folders').innerHTML=visibleFolders().map(f=>`<button class="folder ${state.folder===f.id?'active':''}" data-folder="${f.id}" type="button"><span>${esc(f.name)}</span><span class="count">${f.id==='all'?all.length:all.filter(n=>n.folder===f.id).length}</span></button>`).join('')}
-function renderRepair(){const p=phase();let html='<div class="eyebrow">INDEX REPAIR</div>';
-  if(p===0){html+=`<h3>01 · 確認觀察對象</h3><p>觀察紀錄中的「R」尚未對應到完整姓名。請從其他筆記比對身份。</p><label for="identity">R 的姓名</label><input id="identity" class="field" placeholder="輸入姓名或英文名字" autocomplete="off"><button class="primary full" id="identifyBtn">修復對象索引</button>`}
-  else if(p===1){html+=`<h3>02 · 找回作者關聯</h3><p>觀察對象已確認，仍有 2 筆未索引資料。選擇可靠的重建方式。</p><label class="radio-line"><input type="radio" name="scan" value="title" checked> 只比對檔案名稱</label><label class="radio-line"><input type="radio" name="scan" value="author"> 比對作者簽章及共編關聯</label><label class="radio-line"><input type="radio" name="scan" value="date"> 依修改時間重新分組</label><button class="primary full" id="recoverBtn">執行重新索引</button>`}
-  else if(p===2){html+=`<h3>03 · 檢查回收的紀錄</h3><p>已找到 <strong>Riot Linnet</strong> 的一份私人筆記。請閱讀它，追蹤其中提到的共同編輯文件。</p><button class="secondary full" data-open="rio-001">開啟新找回的筆記</button>`}
-  else if(p===3){html+=`<h3>04 · 完成最後的歸檔</h3><p>兩筆遺失的文件已成功找回。請替最後一份共同筆記選擇適合的分類。</p><button class="secondary full" data-open="home-001">檢視《我們的家》</button>`}
-  else{html+=`<h3>備份已整理完成</h3><p>22 / 22 筆檔案已恢復索引。另有 2 筆私人快取可閱讀。</p><button class="secondary full" data-open="bonus-001">開啟隱藏快取</button>`}
-  html+='<button type="button" class="help" id="hintBtn">需要一點提示？</button><p id="hintText" class="tiny muted" style="display:none"></p>';
-  $('#repairCard').innerHTML=html;
+const icon=(key,fill=false)=>'<svg class="i '+key+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[key]+'" '+(fill?'fill="currentColor"':'')+'/></svg>';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const para=s=>s.split('\n').filter(Boolean).map(p=>'<p>'+esc(p)+'</p>').join('');
+const get=id=>notes.find(n=>n.id===id);
+const folder=id=>FOLDERS.find(f=>f[0]===id);
+// 與上一版共用進度，既有讀者初次開啟新版時，改寫的求婚篇會再顯示為未讀。
+const key="linnet-notes-save-v2";
+const fresh=()=>({unlocked:false,booked:false,end:false,checks:{},read:[],stars:[],picked:['','',''],selected:'today',folder:'all',sort:'new'});
+let state=fresh(),canSave=true,timer,onlyStars=false,month=12,year=2026,tipIndex=0,trail=[];
+try{const prev=JSON.parse(localStorage.getItem(key));if(prev&&Array.isArray(prev.read)&&Array.isArray(prev.stars)&&prev.checks&&Array.isArray(prev.picked))state={...fresh(),...prev}}catch{canSave=false}
+// 解鎖只在本次開啟頁面時有效，忽略 V2、V3 存檔中的解鎖旗標。
+state.unlocked=false;
+let pendingDiary=null;
+if(state.edition!==3){state.read=state.read.filter(id=>id!=='proposal');state.edition=3}
+function save(){try{localStorage.setItem(key,JSON.stringify({...state,unlocked:undefined}))}catch{canSave=false}
+ $('#saveInfo').textContent=canSave?'進度已儲存於此裝置':'目前只保留本次進度'}
+function say(text){clearTimeout(timer);$('#toast').textContent=text;$('#toast').hidden=false;timer=setTimeout(()=>$('#toast').hidden=true,3300)}
+const canRead=n=>n&&(n.folder!=='diary'||state.unlocked)&&(!n.gate||state[n.gate]);
+const readable=()=>notes.filter(canRead);
+const seen=id=>state.read.includes(id);
+function mark(id){if(!seen(id))state.read.push(id)}
+const small=()=>matchMedia('(max-width:850px)').matches;
+const stamp=n=>n.date+' '+(n.time||'00:00');
+const shortDate=d=>d.slice(0,4)==='2026'?d.slice(5).replace('-',' / '):d.replace(/-/g,'.');
+const last=n=>n.comments.length?n.comments[n.comments.length-1][1]:'';
+const checks=n=>state.checks[n.id]||n.done||[];
+function listForView(){
+ const term=$('#q').value.trim().toLowerCase(), sort=state.sort;
+ const rows=readable().filter(n=>{
+   if(onlyStars&&!state.stars.includes(n.id))return false;
+   if(!term)return state.folder==='all'||n.folder===state.folder;
+   const hay=[n.title,n.by,n.date,n.body,n.after,n.topic,n.topic?'舊日記 #'+n.topic.split(' ')[0]:'',...n.items,...n.comments.flat(),folder(n.folder)[1],n.comments.length?'備註':'',n.date.slice(5).replace('-','/'),n.date.slice(5).replace('-','月')+'日',n.comments.some(c=>c[0]===R)?'萊歐特':''].join(' ').toLowerCase();
+   return term.split(/\s+/).every(t=>hay.includes(t))
+ });
+ return rows.sort((a,b)=>(sort==='reply'?last(b).localeCompare(last(a)):0)||
+   (sort==='new'?Number(b.pin||0)-Number(a.pin||0):0)||
+   (sort==='old'?stamp(a).localeCompare(stamp(b)):stamp(b).localeCompare(stamp(a))));
 }
-function renderMission(){let p=phase(),pct=[12,38,66,86,100][p];let task=['找出觀察對象 R 的身份','修復遺失的作者索引','閱讀 Riot 的筆記並追蹤連結','為共同編輯的文件歸檔','已完成 · 可以自由探索'][p];$('#missionCard').innerHTML=`<div class="eyebrow">RESTORATION PROGRESS</div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div><p><strong>${pct}%</strong>　${esc(task)}</p><p class="muted">已閱讀 ${state.read.length} 筆紀錄</p><button class="help" id="resetBtn" type="button">清除進度，重新遊玩</button>`}
-function renderList(){const f=folders.find(x=>x.id===state.folder)||folders[0], all=available(), filtered=all.filter(n=>(state.folder==='all'||n.folder===state.folder)&&[sub(n.title),sub(n.body.join(' ')),n.author,n.tag,n.id].join(' ').toLowerCase().includes(searchQuery.toLowerCase()));
-  $('#listTitle').textContent=f.en;$('#listSubtitle').textContent=`${all.length} 筆可讀紀錄 · ${filtered.length} 筆符合條件`;
-  $('#noteList').innerHTML=filtered.length?filtered.map(n=>`<button type="button" class="note-card ${state.selected===n.id?'active':''}" data-open="${n.id}"><span class="card-top"><span class="small-tag ${n.hidden?'recovered':''}">${esc(n.tag)}</span>${state.read.includes(n.id)?'<span class="tiny muted">✓ 已讀</span>':''}</span><strong>${esc(sub(n.title))}</strong><small>${esc(n.author)} · ${esc(n.date)}</small></button>`).join(''):'<div class="empty">這裡沒有符合條件的筆記。<br>可以試試其他關鍵字。</div>';
+function renderNav(){
+ $('#folders').innerHTML=FOLDERS.map(([id,name,i])=>{
+   const locked=id==='diary'&&!state.unlocked;
+   const count=readable().filter(n=>id==='all'||n.folder===id).length;
+   return '<button class="folder" data-folder="'+id+'" aria-current="'+(state.folder===id&&!$('#q').value.trim())+'">'+icon(locked?'lock':i)+name+'<span class="count">'+(locked?'上鎖':count)+'</span></button>'
+ }).join('');
+ const mon=String(month).padStart(2,'0'), first=new Date(year,month-1,1),total=new Date(year,month,0).getDate();
+ let grid='一二三四五六日'.split('').map(d=>'<span>'+d+'</span>').join('')+'<em></em>'.repeat((first.getDay()+6)%7);
+ for(let k=1;k<=total;k++){
+   const d=year+'-'+mon+'-'+String(k).padStart(2,'0');
+   grid+=readable().some(n=>n.date===d)?'<button data-date="'+d+'" aria-label="'+d+' 的筆記" class="'+(d===TODAY?'here':'')+'">'+k+'</button>':'<em>'+k+'</em>';
+ }
+ $('#mini').innerHTML='<header><button data-month="-1" aria-label="上個月">'+icon('left')+'</button><button data-month="0" aria-label="回到本月">'+year+' 年 '+month+' 月</button><button data-month="1" aria-label="下個月">'+icon('right')+'</button></header><div class="month">'+grid+'</div>';
 }
-function renderReader(){const n=NOTES.find(x=>x.id===state.selected&&readable(x));const d=$('#noteReader');if(!n){d.innerHTML='<div class="reader-placeholder"><div class="symbol">L.</div><h2>選一份筆記開始閱讀</h2><p>有些線索藏在最普通的日常事項裡。</p></div>';return}
-  let paras=n.body.map(s=>`<p>${esc(sub(s))}</p>`).join('');
-  let links=n.related.filter(id=>{const r=NOTES.find(n=>n.id===id);return r&&readable(r)}).map(id=>{const note=NOTES.find(n=>n.id===id);return `<button type="button" class="secondary" data-open="${id}">↗ ${esc(sub(note.title))}</button>`}).join('');
-  let special='';
-  if(n.id==='rio-001'&&!state.shared)special=`<div class="restore-panel"><div class="eyebrow">CROSS-REFERENCE FOUND</div><h3>找到一份共同編輯筆記</h3><p>此筆記保留了有效的共同編輯連結。可以重新掛載最後一份未索引的文件。</p><button class="primary" id="unlockShared">追蹤共編版本並恢復檔案</button></div>`;
-  if(n.id==='home-001'&&!state.ending)special=`<div class="restore-panel" id="finalRestore"><div class="eyebrow">FINAL RESTORATION</div><h3>最後一份文件應該放在哪裡？</h3><p>此檔案原有的資料夾標籤已遺失。請依內容選擇新的分類。</p><label class="radio-line"><input type="radio" name="ending" value="personal"> Personal Notes — 個人紀錄</label><label class="radio-line"><input type="radio" name="ending" value="household"> Household Tasks — 家務待辦</label><label class="radio-line"><input type="radio" name="ending" value="shared" checked> Shared Memories — 共同回憶</label><button class="primary full" id="endBtn">確認分類，完成修復</button></div>`;
-  if(n.id==='home-001'&&state.ending)special=endingHtml();
-  d.innerHTML=`<div class="reader-top"><button class="plain-btn mobile-back" id="backBtn">← 返回筆記列表</button><span class="eyebrow">LINNET / PRIVATE DOCUMENT</span><span class="paper-stamp">${esc(n.tag)}</span></div><div class="eyebrow">ENTRY ${esc(n.id.toUpperCase())}</div><h1>${esc(sub(n.title))}</h1><div class="note-meta"><span>作者：${esc(n.author)}</span><span>日期：${esc(n.date)}</span></div><div class="divider" style="margin-bottom:28px"></div><div class="paper-body">${paras}</div><div class="endline"></div>${links?`<div class="eyebrow">RELATED ENTRIES</div><div class="links">${links}</div>`:''}${special}<div class="chip-row"><span class="chip">私人家庭備份</span><span class="chip">唯讀存取</span><span class="chip">Linnet Notes</span></div>`;
+function renderList(){
+ const rows=listForView();
+ $('#folderName').textContent=$('#q').value.trim()?'搜尋結果':onlyStars?'我的收藏':folder(state.folder)[1];
+ $('#sort').value=state.sort;
+ $('#favorites').innerHTML=icon('star',onlyStars);$('#favorites').setAttribute('aria-pressed',onlyStars);
+ $('#favorites').classList.toggle('on',onlyStars);
+ $('#amount').textContent=rows.length+' 篇'+(state.folder==='diary'&&!$('#q').value?' · 已讀 '+rows.filter(n=>seen(n.id)).length:'');
+ $('#list').innerHTML=rows.map(n=>{
+   const recent=state.sort==='reply'&&last(n);
+   const preview=recent?n.comments[n.comments.length-1][2]:n.body||n.items.join('、')||'尚未填寫內文';
+   return '<button class="entry '+(n.id===state.selected?'active':'')+'" data-open="'+n.id+'"><strong>'+esc(n.title)+'</strong><span class="extract">'+esc(preview)+'</span><span class="meta flex">'+(n.pin?'<span class="wine">'+icon('pin')+'</span>':'')+(state.stars.includes(n.id)?icon('star',true):'')+(recent?'備註':folder(n.folder)[1])+' · '+shortDate(recent?last(n).slice(0,10):n.date)+'<span class="push"></span>'+(n.comments.length?'<span class="wine">'+icon('chat')+' '+n.comments.length+'</span>':'')+(n.folder==='diary'&&!seen(n.id)?'<span class="new" aria-label="未讀">●</span>':'')+'</span></button>';
+ }).join('')||'<div class="empty">這裡還沒有筆記。<br><button class="textbtn" data-folder="all">查看全部筆記</button></div>';
 }
-function endingHtml(){const endings={
-  shared:{title:'兩位作者，一份共同記憶',status:'SHARED MEMORIES / ARCHIVED',body:'系統已辨認這份文件是兩位作者共同維護的生活紀錄。它既不是單獨一人的筆記，也不只是一張待辦清單。',extra:'分類恢復後，文件的最後一則留言重新出現。',dialog:[['Cardinals','親愛的，我們的紀錄修好了。'],['Riot','嗯。'],['Cardinals','要不要再加一筆？'],['Riot','你今天有準時回家。這應該記下來。'],['Cardinals','我希望以後每一天都能讓你這麼寫。']]},
-  household:{title:'一份比家務更重要的清單',status:'HOUSEHOLD TASKS / ARCHIVED',body:'系統已將文件歸入家庭事務。分類可以使用，但自動分析指出：其中大量內容並不是待辦事項。',extra:'隨著索引恢復，一則註解出現在頁尾。',dialog:[['Riot','你把這份放在待辦事項裡？'],['Cardinals','暫時是。'],['Riot','但「我很喜歡你」不是一件要做完的事。'],['Cardinals','你說得對，darling。這件事應該永遠保留。']]},
-  personal:{title:'兩份私人記錄',status:'PERSONAL NOTES / ARCHIVED',body:'文件已成功恢復，但系統提醒：此記錄由兩名使用者共同編輯，並非單一作者所有。',extra:'在備註欄中，兩位作者留下了不同意見。',dialog:[['Cardinals','看起來這不只是我的私人筆記。'],['Riot','本來就不是。'],['Cardinals','那應該算什麼？'],['Riot','我們一起寫的東西。'],['Cardinals','嗯。我很喜歡這個答案。']]}
-};const e=endings[state.ending]||endings.shared;return `<div class="ending"><div class="eyebrow">RESTORATION COMPLETE · 22 / 22</div><h3>${esc(e.title)}</h3><p>${esc(e.body)}</p><div class="notice good"><strong>${esc(e.status)}</strong><br>檔案完整性檢查：通過。索引修復已完成。</div><p>${esc(e.extra)}</p><div class="dialog">${e.dialog.map(a=>`<p><strong>${esc(a[0])}：</strong>${esc(a[1])}</p>`).join('')}</div><p>你可以繼續探索資料庫。兩份沒有同步的私人快取，現在也可以閱讀了。</p><button class="secondary" data-open="bonus-001">閱讀隱藏快取 →</button> <button class="secondary" id="otherEnding">重新選擇分類</button></div>`}
-function render(){renderFolders();renderRepair();renderMission();renderList();renderReader();$('#topStatus').textContent=state.ending?'● 備份完整':'● 備份可讀取';save()}
-function openNote(id){const note=NOTES.find(n=>n.id===id);if(!note||!readable(note)){notify('這份紀錄的索引尚未恢復。');return}state.selected=id;if(!state.read.includes(id))state.read.push(id);if(state.folder!=='all'&&state.folder!==note.folder)state.folder=note.folder;$('#workspace').classList.add('mobile-reading');render();window.scrollTo({top:0,behavior:'smooth'})}
-function back(){ $('#workspace').classList.remove('mobile-reading');window.scrollTo({top:0,behavior:'smooth'})}
-function identify(){const value=($('#identity')?.value||'').toLowerCase().replace(/[\s.．・·_-]+/g,'');if(['riot','riotlinnet','rio','萊歐特'].includes(value)){state.identified=true;render();notify('觀察對象索引已恢復：R → Riot Linnet。')}else notify('尚未找到符合的對象。可以查看家庭行事曆及食譜。')}
-function recover(){const type=document.querySelector('input[name="scan"]:checked')?.value;if(type==='author'){state.recovered=true;state.folder='shared';state.selected='rio-001';if(!state.read.includes('rio-001'))state.read.push('rio-001');$('#workspace').classList.add('mobile-reading');render();notify('作者關聯修復完成：找回 1 筆筆記，仍有 1 筆共同文件待恢復。')}else{notify(type==='title'?'檔名曾被修改，無法可靠重建作者關聯。':'日期相同的文件過多，無法確認共編關係。');}}
-function unlockShared(){state.shared=true;state.folder='shared';state.selected='home-001';if(!state.read.includes('home-001'))state.read.push('home-001');render();notify('共同編輯關聯已恢復。最後一份文件已找到。')}
-function chooseEnding(){state.ending=document.querySelector('input[name="ending"]:checked')?.value||'shared';state.folder='shared';render();notify('22 / 22 筆備份紀錄修復完成。隱藏快取已解鎖。')}
-function hint(){const tips=[
-    '先找與 R 有關的食譜或行事曆。你會看到相同的人使用不只一種稱呼。',
-    '《備份系統更新提醒》提過，舊版資料的作者簽章格式不同。應該優先檢查哪種關聯？',
-    '開啟「共用資料夾」裡新找回的《關於我的丈夫》，注意最後一段。',
-    '讀完《我們的家》之後，想想這份筆記究竟屬於誰。',
-    '遊戲已通關。可以在「隱藏快取」裡找到額外筆記。'
-  ];const h=$('#hintText');h.textContent=tips[phase()];h.style.display='block'}
-function explain(){alert('玩法說明：點擊筆記閱讀；使用搜尋欄尋找人物與線索；依左側「索引修復」的提示完成三個修復步驟。\n\n遊戲不用網路查資料，所有線索都在這個網頁裡。遊戲進度只儲存在目前的瀏覽器，不會上傳到任何伺服器。');}
-function reset(){if(!confirm('確定清除這個瀏覽器的遊戲進度並重新開始嗎？'))return;state=defaultState();searchQuery='';$('#search').value='';$('#workspace').classList.remove('mobile-reading');render();$('#welcome').classList.remove('hidden')}
+const related=ids=>ids.filter(id=>canRead(get(id))).map(id=>'<button class="tag" data-open="'+id+'">'+icon('link')+esc(get(id).title)+'</button>').join('');
+function checklist(n){
+ const done=checks(n);
+ return '<div class="track"><b>已完成 '+done.length+' / '+n.items.length+'</b><i style="--prog:'+100*done.length/n.items.length+'%"></i></div>'+n.items.map((s,i)=>'<button role="checkbox" class="item" data-check="'+i+'" aria-checked="'+done.includes(i)+'"><span class="square">'+(done.includes(i)?icon('done'):'')+'</span><span class="itext">'+esc(s)+'</span></button>').join('');
+}
+const choices=[['座位','窗邊雙人桌','書櫃旁的小圓桌','壁爐旁的長桌'],['主餐','兩份烤鱈魚','牛肉派和烤鱈魚各一','兩份牛肉派'],['甜點','檸檬塔，兩支叉子','兩份焦糖布丁','一份烤梨']];
+const answers=['2','3','1'];
+function booking(){
+ if(state.booked)return '<section class="box"><div class="kicker">訂位已確認　·　18:30</div><h3>榆樹街，兩位</h3>書櫃旁的小圓桌、兩份牛肉派和一份檸檬塔。記得要兩支叉子。<p style="margin:13px 0">Rio 剛傳來一句話。「還有一則是今天寫的，在你最早的那篇日記下面。」</p><button class="primary" data-act="earliest">翻到最早的日記 '+icon('arrow')+'</button></section>';
+ if(!state.unlocked)return '<div class="box">還沒決定座位、主餐和甜點。<br><button class="textbtn" data-folder="diary">'+icon('lock')+' 打開私人日記</button></div>';
+ return '<form id="booking" class="box"><div class="kicker">Saturday · 18:30</div><h3>給餐廳的回覆</h3><button type="button" class="textbtn" data-act="latest">查看日記裡最近的備註 '+icon('arrow')+'</button>'+choices.map(([label,...options],i)=>'<label>'+label+'<select data-pick="'+i+'" required><option value="">待確認</option>'+options.map((s,j)=>'<option value="'+(j+1)+'" '+(state.picked[i]==j+1?'selected':'')+'>'+s+'</option>').join('')+'</select></label>').join('')+'<button class="primary" type="submit">確認預訂</button><div role="status" id="result" class="error"></div></form>'
+}
+function special(n){
+ if(n.id==='reserve')return booking();
+ if(n.id==='first')return '<div class="box"><div class="kicker">同一天　·　22:06</div><h3>紅雀晚上又寫了一篇。</h3><button class="primary" data-act="finish">閱讀那天的日記 '+icon('arrow')+'</button></div>';
+ if(n.id==='after')return '<div class="final"><div class="kicker">The Private Notes of Mr. Linnet</div><h3>結局　｜　明天的份</h3><p>週六，18:30。榆樹街，兩位。</p><button class="line" data-open="tomorrow">Riot 新增了一份購物清單 '+icon('arrow')+'</button></div>';
+ if(n.id==='tomorrow'&&!state.unlocked)return '<div class="links"><button class="line" data-open="bonus">'+icon('lock')+' 解鎖私人日記，閱讀彩蛋</button></div>';
+ if(n.id==='tomorrow')return '<div class="box"><b>共同購物清單已更新</b><p>還有一篇紅雀本來沒打算同步的私人評估。</p><button class="textbtn" data-open="bonus">我是否過度依戀妻子 '+icon('arrow')+'</button></div>';
+ if(n.id==='today'&&state.end)return '<div class="box"><b>週六晚餐已訂好</b><br><button class="textbtn" data-open="after">重讀結局</button>　<button class="textbtn" data-open="tomorrow">看 Rio 的清單</button></div>';
+ if(n.folder==='diary'&&!state.booked)return '<div class="links"><button class="line" data-open="reserve">'+icon('cal')+' 回到週六晚餐的預訂</button></div>';
+ if(n.folder==='diary'&&state.booked&&!state.end)return '<div class="links"><button class="line" data-act="earliest">翻到最早的日記 '+icon('arrow')+'</button></div>';
+ return '';
+}
+function renderReader(){
+ const n=get(state.selected), starred=state.stars.includes(n.id), f=folder(n.folder);
+ $('#bar').innerHTML='<button id="back" data-act="back">'+icon('left')+' 筆記列表</button><span class="where">'+(trail.length?'<button data-act="prev" class="round" title="上一篇" aria-label="回到上一篇">'+icon('left')+'</button>':'')+icon(f[2])+f[1]+'</span><span>'+(n.folder==='diary'?'<button class="round" data-act="relock" aria-label="重新上鎖" title="重新上鎖">'+icon('lock')+'</button>':'')+'<button class="round" data-act="tip" aria-label="提示" title="提示">'+icon('tip')+'</button><button class="round '+(starred?'on':'')+'" aria-label="收藏這篇" aria-pressed="'+starred+'" title="收藏這篇" data-act="favorite">'+icon('star',starred)+'</button></span>';
+ const d=new Date(n.date+'T12:00:00'),weekday='日一二三四五六'[d.getDay()];
+ const label=n.id==='today'?'Friday　·　To-do':({'diary':'Private Journal','shop':'Shopping List','quick':'Quick Notes','cal':'Calendar','todo':'To-do','food':'Recipes'})[n.folder];
+ const links=related(n.links);
+ $('#article').className=n.folder;
+ $('#article').innerHTML='<header class="heading"><div class="kicker">'+label+'</div><h1>'+esc(n.title)+'</h1><div class="author"><span>'+d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日（'+weekday+'）'+(n.time?' '+n.time:'')+'</span><span>'+n.by+'</span></div></header>'+
+ '<div class="prose">'+(n.blank?'<p class="muted">這一頁只寫了標題。隔天的日記裡有一段補記。</p>':para(n.body))+'</div>'+
+ (n.items.length?'<section id="items">'+checklist(n)+'</section>':'')+
+ (n.after?'<section class="after"><div class="kicker">'+icon('pen')+' 備忘</div>'+para(n.after)+'</section>':'')+
+ (n.comments.length?'<details open class="thread"><summary>'+n.comments.length+' 則備註</summary>'+n.comments.map(([by,date,text])=>'<div class="reply '+(by===C?'mine':'')+'"><div class="flex"><b>'+by+'</b><small>'+date.replace(/-/g,'.')+'</small></div>'+esc(text)+'</div>').join('')+'</details>':'')+
+ special(n)+(links?'<div class="related"><div class="kicker">相關筆記</div><div class="links">'+links+'</div></div>':'');
+}
+function paint(){renderNav();renderList();renderReader();save()}
+function clearView(){onlyStars=false;$('#q').value=''}
+function read(id,remember=true){
+ const n=get(id);
+ if(n&&n.folder==='diary'&&!state.unlocked){showLock(id);return}
+ if(!canRead(n))return;
+ if(remember&&state.selected!==id){trail.push(state.selected);if(trail.length>40)trail.shift()}
+ if(!listForView().some(x=>x.id===id)){clearView();state.folder=n.folder;state.sort='new';$('#list').scrollTop=0}
+ state.selected=id;mark(id);$('#app').classList.add('reading');paint();$('main').scrollTop=0;
+ if(!small()&&$('#list .active'))$('#list .active').scrollIntoView({block:'nearest'});
+ $('#article').focus({preventScroll:true});
+}
+function showList(){ $('#app').classList.remove('reading');$('#list').scrollTop=0;$('#shelf').scrollTop=0;window.scrollTo(0,0)}
+function chooseFolder(id,sort='new'){
+ if(id==='diary'&&!state.unlocked){showLock();return}
+ clearView();state.folder=id;state.sort=sort;trail=[];showList();
+ const first=listForView()[0];
+ if(first){state.selected=first.id;if(!small())mark(first.id)}
+ paint();$('main').scrollTop=0;
+}
+const modal=$('#modal');
+function popup(html){
+ $('#toast').hidden=true;
+ modal.innerHTML='<button class="round close" data-act="close" aria-label="關閉">'+icon('close')+'</button>'+html;
+ modal.setAttribute('aria-label',modal.querySelector('h2')?.textContent||'Linnet Notes');
+ if(!modal.open)modal.showModal();modal.scrollTop=0;
+}
+function relock(){
+ if(modal.open)modal.close();
+ pendingDiary=null;
+ state.unlocked=false;
+ chooseFolder('all');
+ say('私人日記已上鎖。遊戲進度已保留。')
+}
+function showLock(target=null){
+ pendingDiary=target;
+ popup('<form id="lock">'+icon('lock').replace('class="i','class="big i')+'<h2>私人日記</h2><small>Private Journal　·　C. Linnet</small><p id="pinClue"><small>密碼提示</small><br><strong>Riot 『Linnet』</strong></p><label for="pin">四位數密碼　·　日／月（DDMM）</label><input id="pin" aria-describedby="pinClue incorrect" autofocus inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" required placeholder="••••"><div class="error" role="status" id="incorrect"></div><button class="primary" type="submit">解鎖日記</button><button class="textbtn" type="button" data-act="tip">從哪裡找起？</button></form>');
+ $('#pin').value='';$('#pin').focus()
+}
+function help(){
+ popup('<div class="kicker">Linnet Notes　/　05</div><h2>Linnet 先生的私人備忘錄</h2><p>紅雀把手機交給了萊歐特。裡頭有這週的採買清單、還沒訂好的晚餐，以及許多年前就開始寫的日記。</p><p>先打開「私人日記」看看密碼提示。所需的線索都能在這裡找到。解鎖後還有一頓晚餐要安排，想知道下一步時點燈泡。</p><details><summary>閱讀與操作</summary><p>搜尋會找出所有已開放的筆記和備註。解鎖後可搜尋「舊日記」一起翻閱這次補上的十二篇，或用「#暗戀」、「#家人」、「#朋友」分開找。點星號收藏，再點列表上方的星號篩選。選擇「最近備註」可以按留言時間排列。購物與待辦都能自由勾選，不影響通關。重新整理或重開網頁時，日記會自動上鎖。閱讀日記時也可以按上方的鎖頭立即上鎖。所有操作都只在遊戲內發生。</p></details><p class="muted">'+(canSave?'進度自動存於目前的瀏覽器。清除網站資料或換裝置後，進度不會隨行。':'這個瀏覽器目前無法儲存，關閉網頁後進度會消失。')+'</p><div class="flex"><button class="textbtn" data-act="reset">重新開始</button><button class="primary" data-act="close">繼續閱讀</button></div>')
+}
+function tips(){
+ let title,steps,action;
+ if(!state.unlocked){
+   title='日記的密碼';steps=['Riot 『Linnet』。紅雀第一次在什麼文件上看見他冠上這個姓氏？試著搜尋「相簿」。','他們用結婚登記那天過紀念日。翻翻九月的採買清單，對照行事曆裡兩個人的休假。','結婚登記日是 9 月 28 日。先填兩位的日，再填兩位的月，輸入 '+PIN+'。'];
+   action='<button class="line" data-open="photos">翻開相簿記事</button><button class="primary" data-folder="diary">輸入密碼</button>'
+ }else if(!state.booked){
+   title='星期六的晚餐';steps=['行事曆有一份「週六晚餐的預訂」。可以先看看 Rio 在下面說了什麼。','在私人日記選「最近備註」，找出 12 月 17 日晚上的三則留言。想找回這些留言也可以直接搜尋 2026-12-17。','三則備註分別在 2014 年的晚餐、2016 年的牛肉派和 2015 年的甜點日記。座位是書櫃旁的小圓桌，主餐兩份牛肉派，甜點一份檸檬塔、兩支叉子。'];
+   action='<button class="line" data-act="latest">最近備註</button><button class="primary" data-open="reserve">週六的預訂</button>'
+ }else if(!state.end){
+   title='今天多了一則備註';steps=['到私人日記，把排序改為「最早在前」。找出 2012 年 5 月 6 日的那一篇，看看紅雀等了多久才等到答案。'];
+   action='<button class="primary" data-act="earliest">翻到最早的日記</button>'
+ }else{
+   title='明天的份';steps=['主線已完成。購物清單裡多了一篇 Rio 寫的備忘，裡面還連著紅雀的私人評估。'];action='<button class="line" data-open="after">重讀結局</button><button class="primary" data-open="tomorrow">購物清單</button>'
+ }
+ tipIndex=Math.min(tipIndex,steps.length-1);
+ popup('<div class="kicker">提示　'+(tipIndex+1)+' / '+steps.length+'</div><h2>'+title+'</h2><p>'+steps[tipIndex]+'</p>'+(tipIndex<steps.length-1?'<button class="textbtn" data-act="more">'+(tipIndex===steps.length-2?'直接顯示解答':'再給我一點提示')+'</button>':'')+'<div class="links">'+action+'</div>');
+}
 document.addEventListener('click',e=>{
-  const target=e.target.closest('button');if(!target)return;
-  if(target.dataset.open){openNote(target.dataset.open);return}
-  if(target.dataset.folder){state.folder=target.dataset.folder;back();render();return}
-  switch(target.id){case'startBtn':state.started=true;$('#welcome').classList.add('hidden');render();break;case'restartIntroBtn':reset();break;case'identifyBtn':identify();break;case'recoverBtn':recover();break;case'unlockShared':unlockShared();break;case'endBtn':chooseEnding();break;case'hintBtn':hint();break;case'backBtn':back();break;case'resetBtn':reset();break;case'helpTop':explain();break;case'otherEnding':state.ending=null;state.folder='shared';render();notify('可重新歸檔《我們的家》。');break;}
+ const b=e.target.closest('button');if(!b||b.getAttribute('type')==='submit')return;
+ const a=b.dataset;
+ if(modal.open&&!['tip','more','reset'].includes(a.act))modal.close();
+ if(a.open){read(a.open);return}
+ if(a.folder){chooseFolder(a.folder);return}
+ if(a.month!==undefined){let m=new Date(year,month-1+Number(a.month),1);year=a.month==='0'?2026:m.getFullYear();month=a.month==='0'?12:m.getMonth()+1;renderNav();return}
+ if(a.date){clearView();$('#q').value=a.date;read(listForView().find(n=>n.date===a.date).id);return}
+ if(a.check!==undefined){
+   const n=get(state.selected),i=Number(a.check),done=checks(n);
+   state.checks[n.id]=done.includes(i)?done.filter(x=>x!==i):[...done,i];
+   $('#items').innerHTML=checklist(n);$('#items').querySelectorAll('button')[i].focus({preventScroll:true});save();return
+ }
+ switch(a.act){
+  case 'relock':relock();break;
+  case 'prev':read(trail.pop(),false);break;
+  case 'back':$('#app').classList.remove('reading');if($('#list .active'))$('#list .active').scrollIntoView({block:'nearest'});break;
+  case 'favorite':{
+   let id=state.selected;state.stars=state.stars.includes(id)?state.stars.filter(x=>x!==id):[...state.stars,id];paint();say(state.stars.includes(id)?'已加入收藏':'已移除收藏');break}
+  case 'starred':onlyStars=!onlyStars;state.folder='all';$('#q').value='';renderNav();renderList();$('#list').scrollTop=0;save();break;
+  case 'help':help();break;
+  case 'tip':tipIndex=0;tips();break;
+  case 'more':tipIndex++;tips();break;
+  case 'latest':chooseFolder('diary','reply');break;
+  case 'earliest':
+   if(!state.unlocked){showLock('first');break}
+   chooseFolder('diary','old');read('first');break;
+  case 'finish':if(!state.unlocked||!state.booked)break;state.end=true;read('after');break;
+  case 'reset':popup('<h2>從頭開始？</h2><p>這會清除本版的解謎進度、已讀、收藏與勾選紀錄。</p><div class="flex"><button class="line" data-act="close">取消</button><button class="primary" data-act="confirm">清除本版進度</button></div>');break;
+  case 'confirm':state=fresh();state.edition=3;year=2026;month=12;chooseFolder('all');say('已重新開始');break
+ }
 });
-$('#search').addEventListener('input',e=>{searchQuery=e.target.value;renderList()});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='identity')identify();if(e.key==='Escape')back()});
-render();if(state.started)$('#welcome').classList.add('hidden');
+document.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(e.target.id==='lock'){
+   if($('#pin').value!==PIN){$('#incorrect').textContent='日期不符。請確認是先填日，再填月。';$('#pin').select();return}
+   const target=pendingDiary;
+   pendingDiary=null;state.unlocked=true;modal.close();
+   if(target&&canRead(get(target)))read(target);
+   else chooseFolder('diary');
+   say(state.booked?'私人日記已解鎖。':'日記已解鎖。看看 Rio 昨晚在舊日記裡寫了什麼。')
+ }else if(e.target.id==='booking'){
+   if(!state.unlocked){showLock();return}
+   const wrong=choices.filter((_,i)=>state.picked[i]!==answers[i]).map(c=>c[0]);
+   if(wrong.length){$('#result').textContent='再對照一下 Rio 提到的'+wrong.join('、')+'。其他選項已保留。';return}
+   state.booked=true;
+   if(!checks(get('today')).includes(2))state.checks.today=[...checks(get('today')),2];
+   paint();$('.box').scrollIntoView({block:'center'});say('週六晚餐已預訂。本日待辦已更新。')
+ }
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='sort'){state.sort=e.target.value;renderList();$('#list').scrollTop=0;save()}
+ if(e.target.dataset.pick!==undefined){state.picked[Number(e.target.dataset.pick)]=e.target.value;$('#result').textContent='';save()}
+});
+$('#q').addEventListener('input',()=>{onlyStars=false;renderNav();renderList();$('#list').scrollTop=0});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&listForView().length)read(listForView()[0].id)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.open&&small()&&$('#app').classList.contains('reading'))$('#back').click()});
+for(const b of document.querySelectorAll('button[data-act]'))if(paths[b.dataset.act])b.insertAdjacentHTML('afterbegin',icon(b.dataset.act));
+$('#searchbox').insertAdjacentHTML('afterbegin',icon('search'));
+// 上次停在日記頁時只調整顯示位置，保留勾選、收藏、已讀和結局。
+if(!canRead(get(state.selected))||!folder(state.folder)||state.folder==='diary'){
+ Object.assign(state,{folder:'all',selected:'today',sort:'new'});
+}
+if(!['new','old','reply'].includes(state.sort))state.sort='new';
+window.addEventListener('pageshow',e=>{if(e.persisted&&state.unlocked)relock()});
+if(!small())mark(state.selected);
+paint();
+if(!canSave)say('瀏覽器無法寫入本機儲存，進度只保留至本次遊玩結束。');
 </script>
 </body>
 </html>
